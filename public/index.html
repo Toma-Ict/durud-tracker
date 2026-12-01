@@ -192,7 +192,7 @@ button{font:inherit;color:inherit}
 .akc .ic{font-size:26px}.akc b{display:block;color:var(--g);font-size:15.5px}.akc small{color:var(--muted);font-size:12.5px}.akc .go{margin-left:auto;background:var(--g);color:var(--on-g);border-radius:999px;padding:6px 14px;font-weight:600;font-size:13.5px;white-space:nowrap}
 .akc .mini{height:6px;border-radius:6px;background:var(--gl);margin-top:6px;overflow:hidden}.akc .mini i{display:block;height:100%;background:var(--accent)}
 .akhead{background:linear-gradient(160deg,var(--g),var(--gd));color:var(--on-g);padding:calc(14px + env(safe-area-inset-top,0px)) 16px 20px;border-radius:0 0 26px 26px}
-.akhead .r{display:flex;align-items:center;gap:10px}.akhead h2{margin:0;font-size:21px}.akhead .bk{width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:inherit;font-size:18px}
+.akhead .r{display:flex;align-items:center;gap:10px}.akhead h2{margin:0;font-size:21px}.akhead .bk[aria-pressed="true"]{background:#fff;color:#0f4a2e}.akhead .bk{width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:inherit;font-size:18px}
 .akseg{display:flex;background:rgba(255,255,255,.14);border-radius:999px;padding:4px;margin-top:14px}.akseg button{flex:1;border:0;background:none;color:inherit;opacity:.85;padding:8px;border-radius:999px;font:600 15px var(--f-body)}.akseg button[aria-pressed="true"]{background:#fff;color:#0f4a2e;opacity:1}
 .akpg{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:13.5px}.akpg .bar{flex:1;height:8px;border-radius:9px;background:rgba(255,255,255,.22);overflow:hidden}.akpg .bar i{display:block;height:100%;background:#f6e2a2;transition:width .4s}
 .aklist{display:flex;flex-direction:column;gap:12px;padding-top:14px;padding-bottom:110px}
@@ -209,6 +209,15 @@ button{font:inherit;color:inherit}
 .akdone .k{width:26px;height:26px;border-radius:8px;background:#b08a2e;color:#fff;display:grid;place-items:center;font-weight:700;flex:none}.akdone h3{margin:0;font-size:15px;color:var(--g);flex:1}.akdone span{font-size:12px;color:var(--muted)}
 .akit .aksur{margin:14px 0 0;font-weight:700;font-size:14px;color:var(--accent);border-top:1px dashed var(--line);padding-top:10px}.akit .aksur:first-of-type{border-top:0;padding-top:0}
 .akit .arb.qr{font-family:"QuranF",var(--f-arabic);font-size:24px;line-height:2.2}
+.mkq{font-family:"QuranF",var(--f-arabic);direction:rtl;color:var(--ink)}
+.mkay{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 15px}
+.mkay .no{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 8px;border-radius:999px;background:var(--gl);color:var(--g);font:700 13px var(--f-body)}
+.mkay .mkq{font-size:27px;line-height:2.3;text-align:center;margin:6px 0 2px}
+.mkay .tx{font-size:14.5px;line-height:1.7;margin:2px 0 0}.mkay .lb{font-size:12px;font-weight:700;color:var(--g);margin:6px 0 0}
+.mkrows{padding:12px 15px 4px}.mkrow{padding:10px 0 14px;border-top:1px solid var(--line)}.mkn{font:700 13px var(--f-body);color:var(--muted)}.mkr{font-size:26px;line-height:2.3;text-align:right}.mkrow .tx{font-size:15px;line-height:1.75;margin:4px 0 0}
+.mkflow{font-size:27px;line-height:2.5;text-align:justify;text-align-last:center}.mkbism{text-align:center;font-size:28px;line-height:2.2;margin:0 0 6px;color:var(--accent)}
+.mkbn p{font-size:14.5px;line-height:1.75;margin:8px 0 0}.mkbn p b{color:var(--g)}
+.subs .sub.rdl{background:var(--g);color:var(--on-g);border-color:var(--g);font-weight:700}
 .aksub{font-size:13px;font-weight:700;color:var(--muted);margin:8px 4px 0}
 .akreset{background:none;border:0;color:var(--muted);font:500 13px var(--f-body);margin-top:8px;text-decoration:underline}
 .zk{background:linear-gradient(120deg,var(--goldl,#fbf3dc),var(--card));border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);border-radius:18px;padding:14px 16px}
@@ -501,6 +510,11 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
       <div class="akseg"><button type="button" id="akM" aria-pressed="true">🌅 সকাল</button><button type="button" id="akE" aria-pressed="false">🌙 সন্ধ্যা</button></div>
       <div class="akpg"><span id="akP"></span><div class="bar"><i id="akPB" style="width:0"></i></div></div></div>
     <div class="pad aklist" id="akList"></div>
+  </section>
+  <section class="view" id="v-mulk" hidden>
+    <div class="akhead"><div class="r"><button class="bk" type="button" id="mkBack" aria-label="ফিরে যান">←</button><h2>সূরা আল-মুলক</h2><button class="bk" type="button" id="mkBook" aria-pressed="false" aria-label="একটানা পড়ার মোড" style="margin-left:auto"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.3 5.2 8 4.6 4 4.6v13c4 0 6.3.6 8 1.9 1.7-1.3 4-1.9 8-1.9v-13c-4 0-6.3.6-8 1.9z"/><path d="M12 6.5v13"/></svg></button></div>
+      <div class="akpg"><span>৩০ আয়াত · মক্কী সূরা · নবীজী ﷺ ঘুমানোর আগে পড়তেন (তিরমিযি ২৮৯২)<br>অনুবাদ: ড. আবু বকর মুহাম্মাদ যাকারিয়া</span></div></div>
+    <div class="pad aklist" id="mkList"></div>
   </section>
   <section class="view" id="v-history" hidden>
     <div class="pagehead pad"><h2>অগ্রগতি</h2><button class="iconbtn" data-open="settings" aria-label="সেটিংস"><svg><use href="#i-set"/></svg></button></div>
@@ -892,6 +906,29 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
   $("hdT").onclick=()=>{const td=todayStr();haid.on=!hd(td);if(haid.on){if(!hd(td))haid.days.push(td)}else haid.days=haid.days.filter(d=>d!==td);hSave();renderSunnah()};
   $("akM").onclick=()=>{akTab="m";renderAzkar()};$("akE").onclick=()=>{akTab="e";renderAzkar()};
   $("akBack").onclick=()=>history.length>1?history.back():go("home");
+  /* ---------- সূরা আল-মুলক (আরবি: Noble Quran Encyclopedia, Tanzil ও quran.com-এর সাথে মিলানো; অনুবাদ: ড. আবু বকর মুহাম্মাদ যাকারিয়া) ---------- */
+  const MULK=[["تَبَٰرَكَ ٱلَّذِي بِيَدِهِ ٱلۡمُلۡكُ وَهُوَ عَلَىٰ كُلِّ شَيۡءࣲ قَدِيرٌ","বরকতময় তিনি, সর্বময় কর্তৃত্ব যাঁর হাতে; আর তিনি সবকিছুর উপর ক্ষমতাবান।"],["ٱلَّذِي خَلَقَ ٱلۡمَوۡتَ وَٱلۡحَيَوٰةَ لِيَبۡلُوَكُمۡ أَيُّكُمۡ أَحۡسَنُ عَمَلࣰاۚ وَهُوَ ٱلۡعَزِيزُ ٱلۡغَفُورُ","যিনি সৃষ্টি করেছেন মৃত্যু ও জীবন, তোমাদেরকে পরীক্ষা করার জন্য — কে তোমাদের মধ্যে আমলের দিক থেকে উত্তম? তিনি পরাক্রমশালী, ক্ষমাশীল।"],["ٱلَّذِي خَلَقَ سَبۡعَ سَمَٰوَٰتࣲ طِبَاقࣰاۖ مَّا تَرَىٰ فِي خَلۡقِ ٱلرَّحۡمَٰنِ مِن تَفَٰوُتࣲۖ فَٱرۡجِعِ ٱلۡبَصَرَ هَلۡ تَرَىٰ مِن فُطُورࣲ","যিনি সৃষ্টি করেছেন স্তরে স্তরে সাত আসমান। রহমানের সৃষ্টিতে আপনি কোনো খুঁত দেখতে পাবেন না; আপনি আবার তাকিয়ে দেখুন, কোনো ত্রুটি দেখতে পান কি?"],["ثُمَّ ٱرۡجِعِ ٱلۡبَصَرَ كَرَّتَيۡنِ يَنقَلِبۡ إِلَيۡكَ ٱلۡبَصَرُ خَاسِئࣰا وَهُوَ حَسِيرࣱ","তারপর আপনি দ্বিতীয়বার দৃষ্টি ফেরান, সে দৃষ্টি ব্যর্থ ও ক্লান্ত হয়ে আপনার দিকে ফিরে আসবে।"],["وَلَقَدۡ زَيَّنَّا ٱلسَّمَآءَ ٱلدُّنۡيَا بِمَصَٰبِيحَ وَجَعَلۡنَٰهَا رُجُومࣰا لِّلشَّيَٰطِينِۖ وَأَعۡتَدۡنَا لَهُمۡ عَذَابَ ٱلسَّعِيرِ","আর অবশ্যই আমরা নিকটবর্তী আসমানকে সুশোভিত করেছি প্রদীপমালা দ্বারা এবং সেগুলোকে করেছি শয়তানের প্রতি নিক্ষেপের উপকরণ এবং তাদের জন্য প্রস্তুত রেখেছি জ্বলন্ত আগুনের শাস্তি।"],["وَلِلَّذِينَ كَفَرُواْ بِرَبِّهِمۡ عَذَابُ جَهَنَّمَۖ وَبِئۡسَ ٱلۡمَصِيرُ","আর যারা তাদের রবকে অস্বীকার করে তাদের জন্য রয়েছে জাহান্নামের শাস্তি এবং তা কত মন্দ ফিরে যাওয়ার স্থান!"],["إِذَآ أُلۡقُواْ فِيهَا سَمِعُواْ لَهَا شَهِيقࣰا وَهِيَ تَفُورُ","যখন তাদেরকে সেখানে নিক্ষেপ করা হবে তখন তারা জাহান্নামের বিকট শব্দ শুনবে, আর তা হবে উদ্বেলিত।"],["تَكَادُ تَمَيَّزُ مِنَ ٱلۡغَيۡظِۖ كُلَّمَآ أُلۡقِيَ فِيهَا فَوۡجࣱ سَأَلَهُمۡ خَزَنَتُهَآ أَلَمۡ يَأۡتِكُمۡ نَذِيرࣱ","রোষে জাহান্নাম যেন ফেটে পড়বে, যখনই তাতে কোনো দলকে নিক্ষেপ করা হবে, তাদেরকে রক্ষীরা জিজ্ঞেস করবে, ‘তোমাদের কাছে কি কোনো সতর্ককারী আসেনি?’"],["قَالُواْ بَلَىٰ قَدۡ جَآءَنَا نَذِيرࣱ فَكَذَّبۡنَا وَقُلۡنَا مَا نَزَّلَ ٱللَّهُ مِن شَيۡءٍ إِنۡ أَنتُمۡ إِلَّا فِي ضَلَٰلࣲ كَبِيرࣲ","তারা বলবে, ‘হ্যাঁ, অবশ্যই আমাদের কাছে সতর্ককারী এসেছিল, তখন আমরা মিথ্যারোপ করেছিলাম এবং বলেছিলাম, ‘মহান আল্লহ পাক কিছুই নাযিল করেননি, তোমরা তো মহাবিভ্রান্তিতে রয়েছ।’"],["وَقَالُواْ لَوۡ كُنَّا نَسۡمَعُ أَوۡ نَعۡقِلُ مَا كُنَّا فِيٓ أَصۡحَٰبِ ٱلسَّعِيرِ","আর তারা বলবে, ‘যদি আমরা শুনতাম অথবা বিবেক-বুদ্ধি প্রয়োগ করতাম, তাহলে আমরা জ্বলন্ত আগুনের অধিবাসী হতাম না।’"],["فَٱعۡتَرَفُواْ بِذَنۢبِهِمۡ فَسُحۡقࣰا لِّأَصۡحَٰبِ ٱلسَّعِيرِ","অতঃপর তারা তাদের অপরাধ স্বীকার করবে। সুতরাং ধ্বংস জ্বলন্ত আগুনের অধিবাসীদের জন্য!"],["إِنَّ ٱلَّذِينَ يَخۡشَوۡنَ رَبَّهُم بِٱلۡغَيۡبِ لَهُم مَّغۡفِرَةࣱ وَأَجۡرࣱ كَبِيرࣱ","নিশ্চয় যারা গায়েব অবস্থায় তাদের রবকে ভয় করে তাদের জন্য রয়েছে ক্ষমা ও মহাপুরস্কার।"],["وَأَسِرُّواْ قَوۡلَكُمۡ أَوِ ٱجۡهَرُواْ بِهِۦٓۖ إِنَّهُۥ عَلِيمُۢ بِذَاتِ ٱلصُّدُورِ","আর তোমরা তোমাদের কথা গোপনেই বল অথবা প্রকাশ্যে বল, তিনি তো অন্তরসমূহে যা আছে তা সম্পর্কে সম্যক অবগত।"],["أَلَا يَعۡلَمُ مَنۡ خَلَقَ وَهُوَ ٱللَّطِيفُ ٱلۡخَبِيرُ","যিনি সৃষ্টি করেছেন, তিনি কি জানেন না? অথচ তিনি সূক্ষ্মদর্শী, সম্যক অবহিত।"],["هُوَ ٱلَّذِي جَعَلَ لَكُمُ ٱلۡأَرۡضَ ذَلُولࣰا فَٱمۡشُواْ فِي مَنَاكِبِهَا وَكُلُواْ مِن رِّزۡقِهِۦۖ وَإِلَيۡهِ ٱلنُّشُورُ","তিনিই তো তোমাদের জন্য যমীনকে সুগম করে দিয়েছেন; অতএব তোমরা এর দিক-দিগন্তে বিচরণ কর এবং তাঁর দেয়া রিযিক থেকে তোমরা আহার কর; আর পুনরুত্থান তো তাঁরই কাছে।"],["ءَأَمِنتُم مَّن فِي ٱلسَّمَآءِ أَن يَخۡسِفَ بِكُمُ ٱلۡأَرۡضَ فَإِذَا هِيَ تَمُورُ","তোমরা কি এ থেকে নিৰ্ভয় হয়েছ যে, যিনি আসমানে রয়েছেন তিনি তোমাদেরকে সহ যমীনকে ধ্বসিয়ে দেবেন, অতঃপর তা হঠাৎ করেই থর থর করে কাঁপতে থাকবে?"],["أَمۡ أَمِنتُم مَّن فِي ٱلسَّمَآءِ أَن يُرۡسِلَ عَلَيۡكُمۡ حَاصِبࣰاۖ فَسَتَعۡلَمُونَ كَيۡفَ نَذِيرِ","অথবা তোমরা কি এ থেকে নির্ভয় হয়েছ যে, আসমানে যিনি রয়েছেন তিনি তোমাদের উপর কংকরবর্ষী ঝঞ্ঝা পাঠাবেন? তখন তোমরা জানতে পারবে কিরূপ ছিল আমার সতর্কবাণী!"],["وَلَقَدۡ كَذَّبَ ٱلَّذِينَ مِن قَبۡلِهِمۡ فَكَيۡفَ كَانَ نَكِيرِ","আর এদের পূর্ববর্তীগণও মিথ্যারোপ করেছিল; ফলে কিরূপ হয়েছিল আমার প্রত্যাখ্যান (শাস্তি)।"],["أَوَلَمۡ يَرَوۡاْ إِلَى ٱلطَّيۡرِ فَوۡقَهُمۡ صَـٰٓفَّـٰتࣲ وَيَقۡبِضۡنَۚ مَا يُمۡسِكُهُنَّ إِلَّا ٱلرَّحۡمَٰنُۚ إِنَّهُۥ بِكُلِّ شَيۡءِۭ بَصِيرٌ","তারা কি লক্ষ্য করে না তাদের উপরে পাখিদের প্রতি, যারা পাখা বিস্তার করে ও সংকুচিত করে? দয়াময় মহান আল্লহ পাকই তাদেরকে স্থির রাখেন। নিশ্চয় তিনি সবকিছুর সম্যক দ্রষ্টা।"],["أَمَّنۡ هَٰذَا ٱلَّذِي هُوَ جُندࣱ لَّكُمۡ يَنصُرُكُم مِّن دُونِ ٱلرَّحۡمَٰنِۚ إِنِ ٱلۡكَٰفِرُونَ إِلَّا فِي غُرُورٍ","দয়াময় মহান আল্লহ পাক ছাড়া তোমাদের এমন কোনো সৈন্যবাহিনী আছে কি, যারা তোমাদেরকে সাহায্য করবে? কাফিররা তো রয়েছে প্ৰবঞ্চনার মধ্যে।"],["أَمَّنۡ هَٰذَا ٱلَّذِي يَرۡزُقُكُمۡ إِنۡ أَمۡسَكَ رِزۡقَهُۥۚ بَل لَّجُّواْ فِي عُتُوࣲّ وَنُفُورٍ","এমন কে আছে, যে তোমাদেরকে রিযিক দান করবে, যদি তিনি তাঁর রিযিক বন্ধ করে দেন? বরং তারা অবাধ্যতা ও সত্য বিমুখতায় অবিচল রয়েছে।"],["أَفَمَن يَمۡشِي مُكِبًّا عَلَىٰ وَجۡهِهِۦٓ أَهۡدَىٰٓ أَمَّن يَمۡشِي سَوِيًّا عَلَىٰ صِرَٰطࣲ مُّسۡتَقِيمࣲ","যে ব্যক্তি ঝুঁকে মুখে ভর দিয়ে চলে, সে-ই কি ঠিক পথে চলে, না কি সে ব্যক্তি যে সোজা হয়ে সরল পথে চলে?"],["قُلۡ هُوَ ٱلَّذِيٓ أَنشَأَكُمۡ وَجَعَلَ لَكُمُ ٱلسَّمۡعَ وَٱلۡأَبۡصَٰرَ وَٱلۡأَفۡـِٔدَةَۚ قَلِيلࣰا مَّا تَشۡكُرُونَ","বলুন, ‘তিনিই তোমাদেরকে সৃষ্টি করেছেন এবং তোমাদেরকে দিয়েছেন শ্রবণশক্তি, দৃষ্টিশক্তি ও অন্তঃকরণ। তোমরা খুব অল্পই কৃতজ্ঞতা প্রকাশ কর।’"],["قُلۡ هُوَ ٱلَّذِي ذَرَأَكُمۡ فِي ٱلۡأَرۡضِ وَإِلَيۡهِ تُحۡشَرُونَ","বলুন, ‘তিনিই যমীনে তোমাদেরকে সৃষ্টি করে ছড়িয়ে দিয়েছেন এবং তাঁরই কাছে তোমাদেরকে সমবেত করা হবে।’"],["وَيَقُولُونَ مَتَىٰ هَٰذَا ٱلۡوَعۡدُ إِن كُنتُمۡ صَٰدِقِينَ","আর তারা বলে, ‘তোমরা যদি সত্যবাদী হও তবে বল, এ প্রতিশ্রুতি কখন বাস্তবায়িত হবে?’"],["قُلۡ إِنَّمَا ٱلۡعِلۡمُ عِندَ ٱللَّهِ وَإِنَّمَآ أَنَا۠ نَذِيرࣱ مُّبِينࣱ","বলুন, ‘এর জ্ঞান শুধু মহান আল্লহ পাক ওনারই কাছে আছে, আর আমি তো স্পষ্ট সতর্ককারী মাত্র।’"],["فَلَمَّا رَأَوۡهُ زُلۡفَةࣰ سِيٓـَٔتۡ وُجُوهُ ٱلَّذِينَ كَفَرُواْ وَقِيلَ هَٰذَا ٱلَّذِي كُنتُم بِهِۦ تَدَّعُونَ","অতঃপর তারা যখন তা আসন্ন দেখবে তখন কাফিরদের চেহারা ম্লান হয়ে পড়বে এবং বলা হবে, ‘এটাই হল তা যা তোমরা দাবী করেছিলে।’"],["قُلۡ أَرَءَيۡتُمۡ إِنۡ أَهۡلَكَنِيَ ٱللَّهُ وَمَن مَّعِيَ أَوۡ رَحِمَنَا فَمَن يُجِيرُ ٱلۡكَٰفِرِينَ مِنۡ عَذَابٍ أَلِيمࣲ","বলুন, ‘তোমরা আমাকে জানাও — যদি মহান আল্লহ পাক আমাকে ও আমার সঙ্গীদেরকে ধ্বংস করেন অথবা আমাদের প্রতি দয়া প্রদর্শন করেন, তবে কাফিরদেরকে কে রক্ষা করবে যন্ত্রণাদায়ক শাস্তি হতে?"],["قُلۡ هُوَ ٱلرَّحۡمَٰنُ ءَامَنَّا بِهِۦ وَعَلَيۡهِ تَوَكَّلۡنَاۖ فَسَتَعۡلَمُونَ مَنۡ هُوَ فِي ضَلَٰلࣲ مُّبِينࣲ","বলুন, ‘তিনিই রহমান, আমরা তাঁর উপর ঈমান এনেছি এবং তাঁরই উপর তাওয়াক্কুল করেছি। অতঃপর অচিরেই তোমরা জানতে পারবে কে স্পষ্ট বিভ্ৰান্তিতে রয়েছে।’"],["قُلۡ أَرَءَيۡتُمۡ إِنۡ أَصۡبَحَ مَآؤُكُمۡ غَوۡرࣰا فَمَن يَأۡتِيكُم بِمَآءࣲ مَّعِينِۭ","বলুন, ‘তোমরা আমাকে জানাও, যদি পানি ভূগর্ভে তোমাদের নাগালের বাইরে চলে যায়, তখন কে তোমাদেরকে এনে দেবে প্ৰবাহমান পানি?’"]];const MULK_BISM="بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ";
+  let mkMode=ls.get("durud-mulkmode")==="b"?"b":"a";
+  const arN=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+  function renderMulk(){
+    $("mkBook").setAttribute("aria-pressed",String(mkMode==="b"));
+    const L=$("mkList");L.innerHTML="";const mk=(c,t,x)=>{const e=document.createElement(c);if(t)e.className=t;if(x!=null)e.textContent=x;return e};
+    if(mkMode==="a"){
+      const c=mk("div","mkay mkrows");c.append(mk("div","mkq mkbism",MULK_BISM));
+      MULK.forEach((v,i)=>{const r=mk("div","mkrow");r.append(mk("div","mkn",bn(i+1)),mk("div","mkq mkr",v[0]+"\u00A0\u06DD"+arN(i+1)),mk("p","tx",v[1]));c.append(r)});L.append(c);
+    }else{
+      const c=mk("div","mkay");c.append(mk("div","mkq mkbism",MULK_BISM));
+      c.append(mk("div","mkq mkflow",MULK.map((v,i)=>v[0]+"\u00A0\u06DD"+arN(i+1)).join(" ")));L.append(c);
+      const d=mk("div","mkay mkbn");d.append(mk("p","lb","বাংলা অর্থ"));
+      MULK.forEach((v,i)=>{const p=mk("p");p.append(mk("b","",bn(i+1)+". "),document.createTextNode(v[1]));d.append(p)});L.append(d);
+    }
+    const td=todayStr(),on=sday(td).s.includes("mulk"),b=mk("button","akbtn",on?"✓ আজ সূরা মুলক পড়া হয়েছে":"পড়া শেষ হলে সূরা মুলকে টিক দিন");b.type="button";
+    if(on){b.style.background="var(--gl)";b.style.color="var(--g)"}
+    b.onclick=()=>{const v=sday(td);v.s=on?v.s.filter(z=>z!=="mulk"):v.s.concat("mulk");sSave(td,v);if(!on)toast("মা শা আল্লহ! সূরা মুলক পড়া হয়েছে 🌙");renderMulk()};L.append(b);
+  }
+  $("mkBack").onclick=()=>history.length>1?history.back():go("home");
+  $("mkBook").onclick=()=>{mkMode=mkMode==="b"?"a":"b";ls.set("durud-mulkmode",mkMode);renderMulk();window.scrollTo(0,0)};
+
 
   /* ---------- counting ---------- */
   function setCount(ds,id,v){
@@ -1232,7 +1269,7 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
         tk.onclick=()=>{const v=sday(td),ids=subsOf(x,td).map(z=>z[0]);v.s=on?v.s.filter(z=>!ids.includes(z)):[...new Set(v.s.concat(ids))];sSave(td,v);renderSunnah();if(doneCount(td)===NT)toast("মা শা আল্লহ! আজকের নিত্যদিনের সুন্নাহ পূর্ণ 🌿")};
         const ss=document.createElement("div");ss.className="subs";
         subsOf(x,td).forEach(([sid,lab])=>{const sb=document.createElement("button");sb.type="button";sb.className="sub";const son=o.s.includes(sid);sb.setAttribute("aria-pressed",String(son));sb.textContent=(son?"✓ ":"")+lab;
-          sb.onclick=()=>{const v=sday(td);v.s=v.s.includes(sid)?v.s.filter(z=>z!==sid):v.s.concat(sid);sSave(td,v);renderSunnah()};ss.appendChild(sb)});
+          sb.onclick=()=>{const v=sday(td);v.s=v.s.includes(sid)?v.s.filter(z=>z!==sid):v.s.concat(sid);sSave(td,v);renderSunnah()};ss.appendChild(sb);if(sid==="mulk"){const lk=document.createElement("button");lk.type="button";lk.className="sub rdl";lk.textContent="📖 সূরা মুলক পড়ুন →";lk.dataset.go="mulk";ss.appendChild(lk)}});
         t.appendChild(ss);
       }else if(x.auto)tk.onclick=()=>toast("দুরুদ গণনা থেকে নিজে থেকেই টিক হবে");
       else tk.onclick=()=>{const v=sday(td);v.m=v.m.includes(x.id)?v.m.filter(z=>z!==x.id):v.m.concat(x.id);sSave(td,v);renderSunnah();if(doneCount(td)===NT)toast("মা শা আল্লহ! আজকের নিত্যদিনের সুন্নাহ পূর্ণ 🌿")};
@@ -1474,6 +1511,7 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
     else if(view==="history"){renderAchieve();renderHistory()}
     else if(view==="sunnah")renderSunnah();
     else if(view==="azkar")renderAzkar();
+    else if(view==="mulk")renderMulk();
   }
 
   /* ---------- share card (image for the kafela's Telegram group) ---------- */
