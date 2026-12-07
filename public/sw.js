@@ -1,10 +1,20 @@
-// Network-first: always try the live site so updates (icons, fixes) arrive at once;
-// fall back to the saved copy only when offline.
-const CACHE = "durud-v52";
-const CORE = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "dome.jpg", "hero.jpg", "uthmani.woff2", "saw.woff2", "rd.woff2", "quran.woff2", "splash.webp", "arcomma.woff2", "badge-96.png", "bn-num-400.woff2", "bn-num-500.woff2", "bn-num-600.woff2", "bn-num-700.woff2"];
+// Saving data (Netlify charges per GB and per request):
+//  - the page (index.html) is checked with the server each open; unchanged -> tiny "304" reply, not the whole file
+//  - fonts, pictures, icons are kept on the phone and never downloaded again
+//    (to change one of these files, give it a NEW file name)
+//  - on an app update, files already on the phone are copied over instead of downloaded again
+const CACHE = "durud-v53";
+const PAGE = ["./", "index.html"];
+const STATIC = ["manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "dome.jpg", "hero.jpg", "uthmani.woff2", "saw.woff2", "rd.woff2", "quran.woff2", "splash.webp", "arcomma.woff2", "badge-96.png", "bn-num-400.woff2", "bn-num-500.woff2", "bn-num-600.woff2", "bn-num-700.woff2"];
 
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE.map(u => new Request(u, { cache: "reload" })))));
+  e.waitUntil(caches.open(CACHE).then(async c => {
+    await c.addAll(PAGE.map(u => new Request(u, { cache: "no-cache" })));
+    for (const u of STATIC) {
+      const old = await caches.match(u);
+      if (old) await c.put(u, old); else await c.add(u).catch(() => {});
+    }
+  }));
   self.skipWaiting();
 });
 
@@ -14,16 +24,28 @@ self.addEventListener("activate", e => {
 });
 
 self.addEventListener("fetch", e => {
-  if (e.request.method !== "GET") return;
-  if (new URL(e.request.url).pathname.includes("/audio/")) return; // audio: browser handles range requests itself
+  const req = e.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+  if (url.origin !== location.origin) return;
+  if (url.pathname.includes("/audio/") || url.pathname.includes("/api/") || url.pathname.includes("/.netlify/")) return;
+  const isPage = req.mode === "navigate" || url.pathname === "/" || url.pathname.endsWith("/index.html");
+  if (isPage) {
+    // ask the server "has it changed?" — unchanged costs almost nothing
+    e.respondWith(
+      fetch(req, { cache: "no-cache" }).then(res => {
+        if (res && res.ok) { const cp = res.clone(); caches.open(CACHE).then(c => c.put("index.html", cp)); }
+        return res;
+      }).catch(() => caches.match("index.html"))
+    );
+    return;
+  }
+  // everything else: phone copy first, network only if missing
   e.respondWith(
-    fetch(e.request, { cache: "no-store" }).then(res => {
-      if (res && (res.ok || res.type === "opaque")) {
-        const cp = res.clone();
-        caches.open(CACHE).then(c => c.put(e.request, cp));
-      }
+    caches.match(req, { ignoreSearch: true }).then(hit => hit || fetch(req).then(res => {
+      if (res && res.ok) { const cp = res.clone(); caches.open(CACHE).then(c => c.put(req, cp)); }
       return res;
-    }).catch(() => caches.match(e.request).then(hit => hit || caches.match("index.html")))
+    }))
   );
 });
 
