@@ -1,6 +1,6 @@
 // Network-first: always try the live site so updates (icons, fixes) arrive at once;
 // fall back to the saved copy only when offline.
-const CACHE = "durud-v50";
+const CACHE = "durud-v52";
 const CORE = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "dome.jpg", "hero.jpg", "uthmani.woff2", "saw.woff2", "rd.woff2", "quran.woff2", "splash.webp", "arcomma.woff2", "badge-96.png", "bn-num-400.woff2", "bn-num-500.woff2", "bn-num-600.woff2", "bn-num-700.woff2"];
 
 self.addEventListener("install", e => {
@@ -9,12 +9,13 @@ self.addEventListener("install", e => {
 });
 
 self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== "durud-audio").map(k => caches.delete(k)))));
   self.clients.claim();
 });
 
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
+  if (new URL(e.request.url).pathname.includes("/audio/")) return; // audio: browser handles range requests itself
   e.respondWith(
     fetch(e.request, { cache: "no-store" }).then(res => {
       if (res && (res.ok || res.type === "opaque")) {

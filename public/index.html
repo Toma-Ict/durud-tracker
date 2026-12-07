@@ -556,7 +556,7 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
     <div class="tb">
       <button class="iconbtn" id="tBack" aria-label="ফিরে যান"><svg><use href="#i-back"/></svg></button>
       <div class="selwrap"><select id="tSel" aria-label="দুরুদ বেছে নিন"></select></div>
-      <div style="display:flex;gap:8px"><button class="iconbtn" id="tPlay" aria-label="উচ্চারণ শুনুন" hidden><svg><use href="#i-play"/></svg></button>
+      <div style="display:flex;gap:8px"><button class="iconbtn" id="tPlay" aria-label="অডিও শুনুন" hidden><svg><use href="#i-play"/></svg></button>
       <button class="iconbtn" id="tSound" aria-label="শব্দ" aria-pressed="false"><svg><use href="#i-mute"/></svg></button></div>
     </div>
     <div class="jtag" id="jTag" hidden>জুমু'আর দিন · বেশি বেশি দুরুদ পড়ি</div>
@@ -1076,24 +1076,31 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
   }
 
   /* ---------- pronunciation audio: files in audio/<id>.mp3; buttons stay hidden until a file exists ---------- */
-  const audioOk={}; let player=null, playingId=null;
-  DURUD.forEach(x=>{
-    const a=new Audio(); a.preload="metadata";
-    a.addEventListener("loadedmetadata",()=>{audioOk[x.id]=true;paintPlay()},{once:true});
-    a.addEventListener("error",()=>{},{once:true});
-    a.src="audio/"+x.id+".mp3";
-  });
-  function stopAudio(){if(player){player.pause();player=null}playingId=null;paintPlay()}
-  function playAudio(id){
-    if(playingId===id){stopAudio();return}
-    stopAudio(); player=new Audio("audio/"+id+".mp3"); playingId=id;
-    player.addEventListener("ended",stopAudio); player.play().catch(stopAudio); paintPlay();
+  /* audio: downloaded once into the "durud-audio" cache, then played from the phone (works offline) */
+  const AUDIO_IDS=["chhoto","salatsalam","ibrahim","muhammad","sadaqah","shafaat","ahlebayt","ibnmasud","sallallahu"];
+  const audioOk={};AUDIO_IDS.forEach(id=>audioOk[id]=true);
+  let player=null, playingId=null, loadingId=null, playUrl=null;
+  function stopAudio(){if(player){player.pause();player=null}if(playUrl){URL.revokeObjectURL(playUrl);playUrl=null}playingId=null;loadingId=null;paintPlay()}
+  async function audioBlob(id){
+    const url="audio/"+id+".mp3";
+    try{const c=await caches.open("durud-audio");let r=await c.match(url);
+      if(!r){const f=await fetch(url);if(!f.ok)throw 0;await c.put(url,f.clone());r=f}
+      return await r.blob();
+    }catch(e){const f=await fetch(url);if(!f.ok)throw e;return await f.blob()}
+  }
+  async function playAudio(id){
+    if(playingId===id||loadingId===id){stopAudio();return}
+    stopAudio();loadingId=id;paintPlay();
+    let bl;try{bl=await audioBlob(id)}catch(e){if(loadingId===id){loadingId=null;paintPlay();toast("অডিও আনা যায়নি — একবার ইন্টারনেট চালু করে চাপুন")}return}
+    if(loadingId!==id)return;
+    loadingId=null;playUrl=URL.createObjectURL(bl);player=new Audio(playUrl);playingId=id;
+    player.addEventListener("ended",stopAudio);player.play().catch(stopAudio);paintPlay();
   }
   function paintPlay(){
-    document.querySelectorAll("[data-play]").forEach(b=>{const id=b.dataset.play;b.hidden=!audioOk[id];const on=playingId===id;
-      b.querySelector("use").setAttribute("href",on?"#i-pause":"#i-play");b.querySelector("span").textContent=on?"থামান":"উচ্চারণ শুনুন"});
+    document.querySelectorAll("[data-play]").forEach(b=>{const id=b.dataset.play;b.hidden=!audioOk[id];const on=playingId===id,ld=loadingId===id;
+      b.querySelector("use").setAttribute("href",on?"#i-pause":"#i-play");b.querySelector("span").textContent=ld?"লোড হচ্ছে…":on?"অডিও থামান":"অডিও শুনুন"});
     const tp=$("tPlay"),id=state.cur;tp.hidden=!audioOk[id];tp.querySelector("use").setAttribute("href",playingId===id?"#i-pause":"#i-play");
-    tp.setAttribute("aria-label",playingId===id?"থামান":"উচ্চারণ শুনুন");
+    tp.setAttribute("aria-label",playingId===id?"অডিও থামান":"অডিও শুনুন");tp.style.opacity=loadingId===id?".5":"";
   }
   document.addEventListener("click",e=>{const b=e.target.closest("[data-play]");if(b)playAudio(b.dataset.play)});
   $("tPlay").onclick=()=>playAudio(state.cur);
@@ -1395,12 +1402,13 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
     const box=$("durudList");
     DURUD.forEach(x=>{
       const a=document.createElement("article");a.className="card dcard";
-      a.innerHTML='<div class="top2"><h3></h3><span class="today num" data-today="'+x.id+'"></span></div><p class="arab ar"></p><p class="mean"><b>অর্থ:</b> <span></span></p><div class="fbox"></div><p class="ref"></p><div class="acts"><button class="play" type="button" data-play="'+x.id+'" hidden><svg><use href="#i-play"/></svg><span>উচ্চারণ শুনুন</span></button><button class="btn primary" type="button">এটা পড়ব →</button></div>';
+      a.innerHTML='<div class="top2"><h3></h3><span class="today num" data-today="'+x.id+'"></span></div><p class="arab ar"></p><p class="mean"><b>অর্থ:</b> <span></span></p><div class="fbox"></div><p class="ref"></p><div class="acts"><button class="play" type="button" data-play="'+x.id+'" hidden><svg><use href="#i-play"/></svg><span>অডিও শুনুন</span></button><button class="btn primary" type="button">এটা পড়ব →</button></div>';
       a.querySelector("h3").textContent=x.title;a.querySelector(".arab").textContent=x.ar;a.querySelector(".mean span").textContent=x.mean;
       a.querySelector(".fbox").textContent=x.faz;a.querySelector(".ref").textContent=x.ref;
       a.querySelector(".btn.primary").onclick=()=>{state.cur=x.id;setZMode(false);persist();go("tasbih")};
       box.appendChild(a);
     });
+    paintPlay();
   }
   $("frToggle").onclick=()=>{const a=$("fazRead"),o=!a.classList.contains("open");a.classList.toggle("open",o);$("frToggle").setAttribute("aria-expanded",String(o));$("frToggle").textContent=o?"সংক্ষেপ করুন ‹":"পুরোটা পড়ুন ›"};
   function renderDurud(){const td=todayStr();document.querySelectorAll("[data-today]").forEach(el=>el.textContent="আজ "+fmt(dayObj(td)[el.dataset.today]||0))}
