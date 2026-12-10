@@ -616,6 +616,9 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
     <div class="rowline"><span style="font-weight:600">তাসবিহে কম্পন</span><button class="toggle" type="button" id="vibT" aria-pressed="true" aria-label="তাসবিহে কম্পন"></button></div>
     <div class="rowline" id="notifRow" hidden><span style="font-weight:600">দিনে দুইবার মনে করানো<small id="notifMsg" style="display:block;font-weight:400;color:var(--muted);font-size:12.5px"></small></span><button class="toggle" type="button" id="notifT" aria-pressed="false" aria-label="দিনে দুইবার মনে করানো"></button></div>
     <hr class="sep">
+    <div class="bkbox" style="border:1px solid var(--line);border-radius:14px;padding:12px 13px;margin:4px 0 10px"><b>ব্যাকআপ ও রিস্টোর</b><small style="display:block;color:var(--muted);font-size:12.5px;margin:2px 0 8px">ফোন বদলালে বা নতুন লিংকে গেলে আপনার সব হিসাব সাথে নিতে। ব্যাকআপ ফাইলটা টেলিগ্রামের Saved Messages-এ রেখে দিতে পারেন।</small>
+      <div class="chips"><button class="btn" type="button" id="bkSave">💾 ব্যাকআপ নিন</button><button class="btn ghost" type="button" id="bkLoad">📥 রিস্টোর করুন</button></div>
+      <input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden></div>
     <div class="rowline"><button class="btn ghost" id="resetBtn" type="button">সব মুছে নতুন করে শুরু</button>
       <span id="resetConfirm" hidden>নিশ্চিত? <button class="btn" id="resetYes" type="button">হ্যাঁ, মুছুন</button> <button class="btn ghost" id="resetNo" type="button">না</button></span></div>
     <div class="btnrow"><button class="btn primary" type="button" data-close>ঠিক আছে</button></div>
@@ -1628,6 +1631,29 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
   function edTot(){let t=0;DURUD.forEach(x=>{t+=Math.max(0,parseInt($("ed-"+x.id).value,10)||0)});$("edTot").textContent=fmt(t)}
   $("edSave").onclick=()=>{const before=dayTotal(todayStr());DURUD.forEach(x=>setCount(edDay,x.id,parseInt($("ed-"+x.id).value,10)||0));$("editor").hidden=true;toast("সংরক্ষিত ✓");afterChange(before)};
 
+
+  /* ---------- backup & restore: every "durud-" key from this phone, in one file ---------- */
+  function bkCollect(){const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf("durud-")===0)o[k]=localStorage.getItem(k)}}catch(e){}return {app:"durud-sofor",v:1,at:new Date().toISOString(),data:o}}
+  function bkTotal(raw){try{const s=JSON.parse(raw||"{}"),d=s.days||{};let t=0,n=0;for(const k in d){const v=d[k];const x=typeof v==="number"?v:Object.values(v||{}).reduce((a,b)=>a+(+b||0),0);if(x>0){t+=x;n++}}return {t,n}}catch(e){return {t:0,n:0}}}
+  $("bkSave").onclick=async()=>{
+    const b=bkCollect(),txt=JSON.stringify(b),name="durud-backup-"+todayStr()+".json";
+    const file=new File([txt],name,{type:"application/json"});
+    try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"দুরুদের সফর ব্যাকআপ"});toast("ব্যাকআপ তৈরি হয়েছে ✓");return}}catch(e){if(e&&e.name==="AbortError")return}
+    const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=name;document.body.appendChild(a);a.click();
+    setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast("ব্যাকআপ ফাইল ডাউনলোড হয়েছে ✓");
+  };
+  $("bkLoad").onclick=()=>{$("bkFile").value="";$("bkFile").click()};
+  $("bkFile").onchange=async e=>{
+    const f=e.target.files&&e.target.files[0];if(!f)return;
+    let b;try{b=JSON.parse(await f.text())}catch(x){toast("এটা ব্যাকআপ ফাইল না");return}
+    if(!b||b.app!=="durud-sofor"||!b.data||typeof b.data!=="object"||!b.data["durud-lakh-v1"]){toast("এটা দুরুদের সফরের ব্যাকআপ ফাইল না");return}
+    const s=bkTotal(b.data["durud-lakh-v1"]);
+    if(!confirm("এই ব্যাকআপে "+bn(s.n)+" দিনের মোট "+bn(s.t)+" দুরুদ আছে।\nরিস্টোর করলে এই ফোনের এখনকার হিসাব এটা দিয়ে বদলে যাবে। করবেন?"))return;
+    try{const old=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf("durud-")===0)old.push(k)}
+      old.forEach(k=>localStorage.removeItem(k));for(const k in b.data)if(k.indexOf("durud-")===0&&typeof b.data[k]==="string")localStorage.setItem(k,b.data[k]);
+    }catch(x){toast("রিস্টোর করা যায়নি");return}
+    toast("রিস্টোর হয়েছে ✓");setTimeout(()=>location.reload(),700);
+  };
   /* ---------- settings ---------- */
   const DAILY_OPTS=[100,300,500,1000,2000],GOAL_OPTS=[10000,25000,50000,100000];
   function paintChips(id,opts,cur){const el=$(id);if(!el.childElementCount){opts.forEach(v=>{const b=document.createElement("button");b.type="button";b.className="chip";b.dataset.v=v;b.textContent=fmt(v);el.appendChild(b)})}
