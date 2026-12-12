@@ -218,6 +218,11 @@ button{font:inherit;color:inherit}
 .mkflow{font-size:27px;line-height:2.5;text-align:justify;text-align-last:center}.mkbism{text-align:center;font-size:28px;line-height:2.2;margin:0 0 6px;color:var(--accent)}
 .mkbn p{font-size:14.5px;line-height:1.75;margin:8px 0 0}.mkbn p b{color:var(--g)}
 .subs .sub.rdl{background:var(--g);color:var(--on-g);border-color:var(--g);font-weight:700}
+.kfi{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:12px 13px;cursor:pointer;color:inherit;font:inherit}
+.kfi[aria-pressed="true"]{border-color:var(--kc);background:color-mix(in srgb,var(--kc) 12%,var(--card))}
+.kfi .kd{width:16px;height:16px;border-radius:50%;background:var(--kc);flex:none}.kfi b{display:block;font-size:15px}.kfi small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.kfi .kc{margin-left:auto;width:22px;height:22px;border-radius:7px;border:1.5px solid var(--line);display:grid;place-items:center;font-size:13px;flex:none}.kfi[aria-pressed="true"] .kc{background:var(--kc);border-color:var(--kc);color:#fff}
+.kfch{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.kfch button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;color:inherit;display:flex;gap:7px;align-items:center}.kfch button[aria-pressed="true"]{border-color:var(--kc);background:color-mix(in srgb,var(--kc) 14%,var(--card));font-weight:600}.kfch i{width:10px;height:10px;border-radius:50%;background:var(--kc)}
 .aksub{font-size:13px;font-weight:700;color:var(--muted);margin:8px 4px 0}
 .akreset{background:none;border:0;color:var(--muted);font:500 13px var(--f-body);margin-top:8px;text-decoration:underline}
 .zk{background:linear-gradient(120deg,var(--goldl,#fbf3dc),var(--card));border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);border-radius:18px;padding:14px 16px}
@@ -490,15 +495,15 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
 
   <!-- SUNNAH REVIVAL -->
   <section class="view" id="v-sunnah" hidden>
-    <div class="pagehead pad"><h2>সুন্নাহ রিভাইভাল</h2><button class="iconbtn" data-open="settings" aria-label="সেটিংস"><svg><use href="#i-set"/></svg></button></div>
+    <div class="pagehead pad"><h2>আমল</h2><button class="iconbtn" data-open="settings" aria-label="সেটিংস"><svg><use href="#i-set"/></svg></button></div>
     <div class="pad stack">
       <div class="sum">
         <div class="ring2"><svg viewBox="0 0 78 78" aria-hidden="true"><circle cx="39" cy="39" r="32" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="8"/><circle id="suArc" cx="39" cy="39" r="32" fill="none" stroke="#e8c873" stroke-width="8" stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="201"/></svg><b class="num" id="suDone">০/৫</b></div>
-        <div><strong>নিত্যদিনের সুন্নাহ</strong><p id="suSub"></p></div>
+        <div><strong id="suTitle">আজকের আমল</strong><p id="suSub"></p></div>
       </div>
-      <div class="card hdcard"><div class="rowline" style="flex-wrap:nowrap;gap:12px"><span style="flex:1;min-width:0"><b style="color:var(--g)">হায়েজ চলছে</b><small style="display:block;color:var(--muted);font-size:12.5px">চালু করলে স্বলাত, হিযব ও সূরা মুলক বাদ থাকবে</small></span><button class="toggle" type="button" id="hdT" style="flex:none" aria-pressed="false" aria-label="হায়েজ চলছে"></button></div>
+      <div class="card hdcard"><div class="rowline" style="flex-wrap:nowrap;gap:12px"><span style="flex:1;min-width:0"><b style="color:var(--g)">হায়েজ চলছে</b><small style="display:block;color:var(--muted);font-size:12.5px">চালু করলে সালাত ও তিলাওয়াতের আমল বাদ যাবে, বদলে বিকল্প আমল আসবে</small></span><button class="toggle" type="button" id="hdT" style="flex:none" aria-pressed="false" aria-label="হায়েজ চলছে"></button></div>
         <p id="hdNote" hidden style="margin:8px 0 0;font-size:12.5px;color:var(--accent)">পবিত্র হলে বন্ধ করে দিন। তথ্যটা শুধু আপনার ফোনেই থাকে।</p></div>
-      <div class="card"><div class="h">নিত্যদিনের সুন্নাহ <small>এই সপ্তাহ</small></div><div class="smain" id="suMain"></div></div>
+      <div class="card"><div class="h"><span id="suHead">আজকের আমল</span> <small>এই সপ্তাহ</small></div><div class="smain" id="suMain"></div></div>
       <div class="card more"><div class="h">আরো সুন্নাহ <small>ইচ্ছেমতো</small></div>
         <div class="chips" id="suCats" style="margin:10px 0 4px"></div><div id="suMore"></div></div>
     </div>
@@ -582,7 +587,7 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
   <button class="navbtn" data-go="durud"><svg><use href="#i-book"/></svg><span>দুরুদ</span></button>
   <button class="fab" data-go="tasbih" aria-label="তাসবিহ — গোনা শুরু করুন"><svg><use href="#i-beads"/></svg></button>
   <button class="navbtn" data-go="history"><svg><use href="#i-chart"/></svg><span>অগ্রগতি</span></button>
-  <button class="navbtn" data-go="sunnah"><svg><use href="#i-seed"/></svg><span>সুন্নাহ</span></button>
+  <button class="navbtn" data-go="sunnah"><svg><use href="#i-seed"/></svg><span>আমল</span></button>
 </nav>
 
 <!-- settings sheet -->
@@ -611,7 +616,7 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
     <div class="field"><span>হিজরি তারিখ</span><div class="chips" id="hijChips"><button class="chip" type="button" data-v="-2">−২</button><button class="chip" type="button" data-v="-1">−১ (বাংলাদেশ)</button><button class="chip" type="button" data-v="0">০ (সৌদি)</button><button class="chip" type="button" data-v="1">+১</button></div>
       <small style="color:var(--muted)" id="hijNow"></small></div>
     <label class="rowline"><span style="font-weight:600">শুরুর তারিখ</span><input class="inp" type="date" id="startIn"></label>
-    <div class="rowline" style="flex-wrap:nowrap;gap:12px"><span style="font-weight:600;flex:1;min-width:0">দু'আ কবুলের সিক্রেট<small style="display:block;font-weight:400;color:var(--muted);font-size:12.5px">বন্ধ করলে হোম ও কার্ডে থাকবে না, কার্ডে নিত্যদিনের সুন্নাহ দেখাবে</small></span><button class="toggle" type="button" id="zkT" style="flex:none" aria-pressed="true" aria-label="দু'আ কবুলের সিক্রেট"></button></div>
+    <div class="rowline" style="flex-wrap:nowrap;gap:12px"><span style="font-weight:600;flex:1;min-width:0">আমার কাফেলা<small id="kfNow" style="display:block;font-weight:400;color:var(--muted);font-size:12.5px"></small></span><button class="btn" type="button" id="kfOpen">বদলান</button><button class="toggle" type="button" id="zkT" hidden aria-pressed="false"></button></div>
     <div class="rowline"><span style="font-weight:600">তাসবিহে শব্দ</span><button class="toggle" type="button" id="soundT" aria-pressed="false" aria-label="তাসবিহে শব্দ"></button></div>
     <div class="rowline"><span style="font-weight:600">তাসবিহে কম্পন</span><button class="toggle" type="button" id="vibT" aria-pressed="true" aria-label="তাসবিহে কম্পন"></button></div>
     <div class="rowline" id="notifRow" hidden><span style="font-weight:600">দিনে দুইবার মনে করানো<small id="notifMsg" style="display:block;font-weight:400;color:var(--muted);font-size:12.5px"></small></span><button class="toggle" type="button" id="notifT" aria-pressed="false" aria-label="দিনে দুইবার মনে করানো"></button></div>
@@ -648,10 +653,23 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
   </div>
 </div>
 
+<!-- kafela picker -->
+<div class="modal" id="kfModal" hidden role="dialog" aria-modal="true" aria-labelledby="kfT">
+  <div class="mcard">
+    <p style="margin:0;text-align:center;font-size:12.5px;letter-spacing:.3px;color:var(--muted)"><b style="display:block;font-size:14px;color:var(--g);letter-spacing:.6px">SIRAH &amp; SIYARIS SAHABA RESEARCH ACADEMY</b>এর চলমান কাফেলাসমূহ</p>
+    <h2 id="kfT" style="margin:4px 0 0;font-size:19px">কোন কাফেলায় যুক্ত আছেন?</h2>
+    <p style="margin:2px 0 4px;color:var(--muted);font-size:13.5px">একাধিক বাছতে পারেন। পরে সেটিংস থেকে বদলানো যাবে।</p>
+    <div id="kfList" style="display:flex;flex-direction:column;gap:9px"></div>
+    <p id="kfErr" style="margin:0;color:#c0392b;font-size:13px" hidden>অন্তত একটা কাফেলা বেছে নিন</p>
+    <button class="btn primary" id="kfGo" type="button" style="align-self:stretch">বিসমিল্লাহ, শুরু করি</button>
+    <p style="margin:2px 0 0;text-align:center;font-size:12.5px;font-style:italic;color:var(--muted)">[ From the Prophetic legacy&nbsp;ﷺ&nbsp; to Ummah Revival ]</p>
+  </div>
+</div>
 <!-- share card -->
 <div class="modal" id="shareModal" hidden role="dialog" aria-modal="true" aria-labelledby="shT">
   <div class="mcard">
     <h2 id="shT" style="margin:0;font-size:18px">আজকের কার্ড</h2>
+    <div class="kfch" id="shK" hidden></div>
     <div class="chips" id="shDay" style="justify-content:center"><button class="chip" type="button" data-d="-1">গতকালের হিসাব</button><button class="chip" type="button" data-d="0">আজকের হিসাব</button></div>
     <div id="shNameBox" class="field" hidden><span>কার্ডে আপনার নাম</span><input class="inp" type="text" id="shName" maxlength="30" placeholder="নাম লিখুন"></div>
     <img class="shimg" id="shImg" alt="শেয়ার কার্ড">
@@ -808,11 +826,28 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
   /* দু'আ কবুলের সিক্রেট চালু/বন্ধ (ডিফল্ট চালু)। ?k=sunnah লিংকে প্রথমবার খুললে বন্ধ + লক্ষ্য ১০০ */
   const K=new URLSearchParams(location.search).get("k");
   if(K&&!ls.get("durud-k")){ls.set("durud-k",K);if(K==="sunnah")ls.set("durud-zk","0");if(K==="nusuk")ls.set("durud-zk","1")}
-  let zkOn=ls.get("durud-zk")!=="0";
+  /* ---------- কাফেলা: একটা অ্যাপ, ভেতরে একাধিক কাফেলা ---------- */
+  const KAFELAS=[
+    {id:"nusuk",name:"নুসুক",full:"'নুসুক' — বাইতুল্লহ'র দিকে এক কদম",sub:"দুরুদ ও দু'আ কবুলের সিক্রেট",dot:"#355e3b",g:["#4f7a55","#355e3b","#142618"]},
+    {id:"shamail",name:"শামাঈলুত তিরমিযী",full:"শামাঈলুত তিরমিযী",sub:"দুরুদ ও কাফেলার আমল",dot:"#0b5d27",g:["#1f7a3d","#0b5d27","#04260f"]},
+    {id:"ramadan",name:"আমার রমাদ্বন",full:"আমার রমাদ্বন",sub:"আমলের তালিকা শীঘ্রই আসছে",dot:"#4f7942",g:["#6e9c5e","#4f7942","#1d3318"]}
+  ];
+  const KMAP={};KAFELAS.forEach(k=>KMAP[k.id]=k);
+  const kfNorm=k=>k==="sunnah"||k==="shamail"?"shamail":k==="ramadan"?"ramadan":k==="nusuk"?"nusuk":null;
+  let myK=null;try{myK=JSON.parse(ls.get("durud-kafela")||"null")}catch(e){myK=null}
+  if(Array.isArray(myK))myK=myK.filter(id=>KMAP[id]);
+  if(!Array.isArray(myK)||!myK.length){myK=null;
+    const kk=kfNorm(K||ls.get("durud-k"));
+    if(ls.get("durud-lakh-v1"))myK=[kk||(ls.get("durud-zk")==="0"?"shamail":"nusuk")];
+    if(myK)ls.set("durud-kafela",JSON.stringify(myK));
+  }
+  const inK=id=>!!myK&&myK.includes(id);
+  let zkOn=!myK||inK("nusuk")||inK("shamail");
   let zMode=zkOn&&ls.get("durud-tmode")==="zikr";
   const ZIKR={name:"দু'আ কবুলের সিক্রেট",goal:100,
     ar:"لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلٰى كُلِّ شَيْءٍ قَدِيرٌ",
     mean:"অর্থ: একমাত্র আল্লহ ছাড়া কোনো হক্ব ইলাহ নেই, তাঁর কোনো শরীক নেই; রাজত্ব তাঁরই, প্রশংসাও তাঁরই; আর তিনি সকল কিছুর ওপর ক্ষমতাবান।"};
+  const zkGoalFix=()=>{ZIKR.goal=(!myK||inK("nusuk"))?100:50};zkGoalFix();
   const zkGet=ds=>state.zk[ds]||0;
   function zkSet(ds,v){v=Math.max(0,Math.round(v)||0);if(v)state.zk[ds]=v;else delete state.zk[ds]}
   function setZMode(on){zMode=on;ls.set("durud-tmode",on?"zikr":"durud")}
@@ -951,7 +986,7 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
   function bump(delta){
     if(zMode){const td=todayStr(),c=zkGet(td);if(delta<0&&c===0)return;zkSet(td,c+delta);const now=zkGet(td);
       if(delta>0)feedback(now%33===0||now===ZIKR.goal);persist();renderTasbih();
-      if(c<ZIKR.goal&&now>=ZIKR.goal){stars(2600);toast("মা শা আল্লহ! আজকের ১০০ বার পূর্ণ")}
+      if(c<ZIKR.goal&&now>=ZIKR.goal){stars(2600);toast("মা শা আল্লহ! আজকের "+bn(ZIKR.goal)+" বার পূর্ণ")}
       const n=$("tN");n.classList.remove("bump");void n.offsetWidth;n.classList.add("bump");return}
     const td=todayStr(),before=dayTotal(td),cur=dayObj(td)[state.cur]||0;
     if(delta<0&&cur===0)return;
@@ -1225,7 +1260,8 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
     {id:"istighfar",t:"১০০ বার ইস্তেগফার",q:"“আমি দিনে আল্লহর কাছে ১০০ বার তাওবা করি।” · মুসলিম ২৭০২"},
     {id:"surma",t:"রাতে চোখে ৩ বার করে সুরমা লাগানো",q:"“তোমাদের সুরমার মধ্যে উত্তম হলো ইসমিদ, তা দৃষ্টি পরিষ্কার করে ও পাপড়ি গজায়।” · আবু দাউদ ৩৮৭৮"}
   ];
-  const SU_SHORT={salam:"সালাম",miswak:"মিসওয়াক",awwal:"আওয়াল ওয়াক্তে স্বলাত",masnun:"মাসনুন আমল",hizb:"হিযব",istighfar:"ইস্তেগফার",durud100:"১০০ দুরুদ",sadaqah:"সাদাকাহ",itr:"আতর",surma:"সুরমা"};
+  const SU_SHORT_K={r_iman:"ঈমান",r_quran:"কুরআন",r_quran_h:"১০০ দুরুদে ইব্রাহিম",r_tawbah:"সলাতুত তাওবা",r_tawbah_h:"৩০০ ইস্তিগফার",r_gibat:"গীবত বর্জন",r_azan:"আজানের আমল",r_wudu:"ওযু",r_zk50:"৫০ সিক্রেট",r_durud:"দুরুদ",r_sadaqah:"সাদাকাহ",n_daily:"দুরুদের লক্ষ্য",n_zk:"দু'আ কবুলের সিক্রেট"};
+  const SU_SHORT={...{},salam:"সালাম",miswak:"মিসওয়াক",awwal:"আওয়াল ওয়াক্তে স্বলাত",masnun:"মাসনুন আমল",hizb:"হিযব",istighfar:"ইস্তেগফার",durud100:"১০০ দুরুদ",sadaqah:"সাদাকাহ",itr:"আতর",surma:"সুরমা"};
   const SMORE=[
     ["দৈনন্দিন",[["d1","আজানের পর দু'আ পড়া","বুখারি ৬১৪"],["d2","ওযুর পর কালিমায়ে শাহাদাত","মুসলিম ২৩৪"],["d3","সব কাজ ডান দিক থেকে শুরু","বুখারি ১৬৮"],["d4","ঘরে ঢোকার সময় আল্লহর নাম নেওয়া","মুসলিম ২০১৮"],["d5","সাইয়্যিদুল ইস্তিগফার","বুখারি ৬৩০৬"],["d6","ফজরের আগে দুই রাকাত সুন্নাত","মুসলিম ৭২৫"],["d7","দুহা / ইশরাকের নামাজ","মুসলিম ৭২০"],["d8","অল্প হলেও সাদাকাহ","বুখারি ১৪১৭"],["d9","আজানের জবাব দেওয়া","মুসলিম ৩৮৩"]]],
     ["খাওয়া",[["k1","বিসমিল্লাহ বলে ডান হাতে, নিজের সামনে থেকে খাওয়া","বুখারি ৫৩৭৬"],["k2","খাওয়ার পর আঙুল চেটে খাওয়া","মুসলিম ২০৩৩"],["k3","বসে পানি পান করা","মুসলিম ২০২৪"],["k4","তিন নিঃশ্বাসে পান করা","মুসলিম ২০২৮"],["k5","খাবারের দোষ না ধরা","বুখারি ৫৪০৯"],["k6","খাওয়ার পর আলহামদুলিল্লাহ","মুসলিম ২৭৩৪"]]],
@@ -1233,6 +1269,31 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
     ["মানুষের সাথে",[["m1","হাসিমুখে সাক্ষাৎ","মুসলিম ২৬২৬"],["m2","হাঁচির জবাব দেওয়া","বুখারি ৬২২৪"],["m3","অসুস্থের খোঁজ নেওয়া","মুসলিম ২৫৬৮"],["m4","হাদিয়া দেওয়া","আল-আদাবুল মুফরাদ ৫৯৪"],["m5","আত্মীয়ের খোঁজ নেওয়া","বুখারি ৫৯৮৬"],["m6","রাগ হলে চুপ থাকা বা বসে পড়া","আবু দাউদ ৪৭৮২"]]],
     ["ঘর ও অন্যান্য",[["h1","ঘরের কাজে সাহায্য করা","বুখারি ৬৭৬"],["h2","সোমবার ও বৃহস্পতিবারের রোজা","তিরমিযি ৭৪৭"]]]
   ];
+  /* শামাঈলুত তিরমিযী: রজব ১৪৪৮ সপ্তাহ ১ (হিজরি তারিখ ধরে নিজে বদলায়) */
+  const SH_R1=[
+    {id:"r_iman",t:"ঈমান পর্যালোচনা ও নবায়ন",n:"কমপক্ষে ১০ মিনিট নিজের ঈমান নিয়ে পর্যালোচনা, এরপর কালিমা পড়ে ঈমান নবায়ন",q:"“আমরা কুরআন শেখার আগে ঈমানের শিক্ষা গ্রহণ করেছিলাম।” — জুনদুব ইবনু আবদুল্লহ ﵁ · ইবনে মাজাহ ৬১"},
+    {id:"r_quran",hx:1,t:"কুরআন",n:"প্রতিদিন নিজের পছন্দমতো তিলাওয়াতের সাথে এই চারটা",q:"রাতে সূরা বাক্বারার শেষ ২ আয়াত পড়লে তা যথেষ্ট হবে · বুখারি ৫০০৯",subs:[["q_baq","সূরা বাক্বারার শেষ ২ আয়াত (রাতে)"],["q_hashr","সূরা হাশরের শেষ ৩ আয়াত"],["q_imran","সূরা আলি ইমরানের ২৬-২৭ নম্বর আয়াত"],["mulk","সূরা মুলক (রাতে)"]]},
+    {id:"r_quran_h",ho:1,auto:"ib100",t:"১০০ বার দুরুদে ইব্রাহিম",n:"হায়েজের দিনে তিলাওয়াতের বদলে",q:"দুরুদ গণনা থেকে নিজে থেকেই টিক হবে"},
+    {id:"r_tawbah",hx:1,wk:1,t:"২ রাকাত সলাতুত তাওবা",n:"অতীতের সমস্ত ভণ্ডামির জন্য ক্ষমা চেয়ে · এই সপ্তাহে একবার",q:"বান্দা গুনাহ করে ওযু করে দুই রাকাত সলাত পড়ে ক্ষমা চাইলে আল্লহ ক্ষমা করেন · আবু দাউদ ১৫২১"},
+    {id:"r_tawbah_h",ho:1,wk:1,t:"৩০০ বার ইস্তিগফার",n:"হায়েজের দিনে সলাতুত তাওবার বদলে · এই সপ্তাহে একবার",q:"“আমি দিনে আল্লহর কাছে ১০০ বার তাওবা করি।” · মুসলিম ২৭০২"},
+    {id:"r_gibat",t:"গীবত থেকে বিরত থাকা",n:"প্রথম ৭ দিন এর ওপর জোর প্র্যাকটিস",q:"“তোমরা একে অপরের গীবত করো না।” · সূরা হুজুরাত ১২"},
+    {id:"miswak",t:"৫ ওয়াক্তে ওযুর আগে মিসওয়াক",n:"হায়েজের দিনেও ৫ বার",q:"“উম্মতের কষ্ট না হলে প্রতি নামাজে মিসওয়াকের আদেশ দিতাম।” · বুখারি ৮৮৭",subs:[["w_fajr","ফজর"],["w_zuhr","যোহর"],["w_asr","আসর"],["w_magh","মাগরিব"],["w_isha","ইশা"]]},
+    {id:"r_azan",t:"আজানের আমল",n:"প্রতিটা আজানে · বাধ্যতামূলক",q:"মুয়াজ্জিন যা বলে তোমরাও তা বলো · মুসলিম ৩৮৩ · আজানের পর দু'আ পড়লে কিয়ামতে নবীজী ﷺ-এর শাফায়াত · বুখারি ৬১৪",subs:[["az_online","আজানের সাথে সাথে অনলাইন ছেড়ে দেওয়া"],["az_prep","আজান শোনার অগ্রিম প্রস্তুতি"],["az_job","মুয়াজ্জিনের সাথে সাথে জবাব"],["az_dua","আজানের পর দু'আ ও মদিনায় মৃত্যুর দু'আ"]]},
+    {id:"r_wudu",t:"উত্তম রূপে ওযু করা",q:"উত্তমরূপে ওযু করলে শরীর থেকে গুনাহ বেরিয়ে যায় · মুসলিম ২৪৫"},
+    {id:"awwal",hx:1,t:"আওয়াল ওয়াক্তে সালাত",q:"আল্লহর কাছে সবচেয়ে প্রিয় আমল: সময়মতো সালাত · বুখারি ৫২৭",subs:[["fajr","ফজর"],["zuhr","যোহর"],["asr","আসর"],["magh","মাগরিব"],["isha","ইশা"]]},
+    {id:"r_zk50",auto:"zk50",t:"৫০ বার দু'আ কবুলের সিক্রেট",q:"তাসবিহে গোনা থেকে নিজে থেকেই টিক হবে"},
+    {id:"r_durud",auto:"dmix",t:"দুরুদ",n:"দুরুদে ইব্রাহিম ৫০ · শাফায়াত লাভের দুরুদ ২০ · সাদাকার সওয়াবের দুরুদ ২০ · যেকোনো সংক্ষিপ্ত দুরুদ ১০",q:"দুরুদ গণনা থেকে নিজে থেকেই টিক হবে"},
+    {id:"r_sadaqah",t:"কমপক্ষে ১৮ টাকা সাদাকাহ",n:"সম্ভব না হলে ঘরে আল্লহর বক্সে রোজ রাখুন, মাস শেষে অন্তত ৩০ টাকা দান",q:"রজব থেকে রমাদ্বন পর্যন্ত প্রতিদিন"}
+  ];
+  const NU_LIST=[
+    {id:"n_daily",auto:"daily",t:"দৈনিক দুরুদের লক্ষ্য",q:"দুরুদ গণনা থেকে নিজে থেকেই টিক হবে"},
+    {id:"n_zk",auto:"zkgoal",t:"দু'আ কবুলের সিক্রেট",q:"তাসবিহে গোনা থেকে নিজে থেকেই টিক হবে"}
+  ];
+  /* রজব ১৪৪৮ থেকে শামাঈলের নতুন তালিকা; তার আগের দিনগুলো পুরোনো নিত্যদিনের সুন্নাহ দিয়ে হিসাব হয় */
+  const shNew=ds=>ds>="2026-12-11"; /* ১ রজব ১৪৪৮ (বাংলাদেশ) = ১১ ডিসেম্বর, জাতীয় চাঁদ দেখা কমিটি; ফোনের হিজরি হিসাবের ওপর নির্ভর না করে তারিখ দিয়ে */
+  const kfList=(k,ds)=>k==="nusuk"?NU_LIST:k==="shamail"?(shNew(ds)?SH_R1:SMAIN):[];
+  const ALLITEMS={};[...SMAIN,...SH_R1,...NU_LIST].forEach(x=>{if(!ALLITEMS[x.id])ALLITEMS[x.id]=x});
+  Object.assign(SU_SHORT,SU_SHORT_K);
   const SKEY="durud-sunnah-v1";
   let sun={}; try{sun=JSON.parse(ls.get(SKEY)||"{}")||{}}catch(e){sun={}}
   /* সাদাকাহ এখন "আরো সুন্নাহ"-তে (d8): পুরোনো টিক সেখানে সরিয়ে নেওয়া */
@@ -1245,9 +1306,19 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
   const hSave=()=>ls.set("durud-haid",JSON.stringify({on:haid.on,days:haid.days.slice(-120)}));
   const hd=ds=>haid.days.includes(ds);
   try{const td=todayStr();if(haid.on&&!hd(td)){haid.days.push(td);hSave()}}catch(e){}
-  const act=ds=>SMAIN.filter(x=>!(x.hx&&hd(ds)));
+  const actK=(k,ds)=>kfList(k,ds).filter(x=>hd(ds)?!x.hx:!x.ho);
+  const act=ds=>{const out=[],seen={};(myK||[]).forEach(k=>actK(k,ds).forEach(x=>{if(!seen[x.id]){seen[x.id]=1;out.push(x)}}));return out};
+  const kfPhase=ds=>(myK||[]).map(k=>k+":"+(k==="shamail"&&shNew(ds)?"r1":"a")).join(",");
+  const wkDone=(ds,id)=>{const ph=kfPhase(ds);for(let i=0;i<7;i++){const d=addDays(ds,-i);if(kfPhase(d)!==ph)break;if(sday(d).m.includes(id))return true}return false};
+  const dmix=ds=>{const d=dayObj(ds),ib=d.ibrahim||0,sf=d.shafaat||0,sd=d.sadaqah||0;let ot=0;for(const k in d)if(!["ibrahim","shafaat","sadaqah"].includes(k))ot+=d[k]||0;return{ib,sf,sd,ot,ok:ib>=50&&sf>=20&&sd>=20&&ot>=10}};
   const subsOf=(x,ds)=>x.subs.filter(z=>!(z[2]&&hd(ds)));
-  const mainDone=(o,id)=>{const x=SMAIN.find(z=>z.id===id);
+  const mainDone=(o,id)=>{const x=ALLITEMS[id];
+    if(x&&x.auto==="zk50")return zkGet(o.ds)>=50;
+    if(x&&x.auto==="zkgoal")return zkGet(o.ds)>=ZIKR.goal;
+    if(x&&x.auto==="daily")return dayTotal(o.ds)>=state.daily;
+    if(x&&x.auto==="ib100")return (dayObj(o.ds).ibrahim||0)>=100;
+    if(x&&x.auto==="dmix")return dmix(o.ds).ok;
+    if(x&&x.wk)return wkDone(o.ds,id);
     if(id==="miswak"&&o.m.includes("miswak"))return true;
     if(x&&x.auto){const d=durud100(o.ds);return d.t>=100&&d.ib>=10}
     if(x&&x.subs)return subsOf(x,o.ds).every(z=>o.s.includes(z[0]));
@@ -1261,28 +1332,37 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
   let suCat=0;
   function renderSunnah(){
     const td=todayStr(),o=sday(td),n=doneCount(td),AL=act(td),NT=AL.length;
-    $("suDone").textContent=bn(n)+"/"+bn(NT);$("suArc").setAttribute("stroke-dashoffset",(201*(1-n/NT)).toFixed(1));
+    $("suDone").textContent=bn(n)+"/"+bn(NT);$("suArc").setAttribute("stroke-dashoffset",(201*(1-(NT?n/NT:0))).toFixed(1));
+    $("suHead").textContent=myK&&myK.length?myK.map(k=>KMAP[k].name).join(" · "):"আজকের আমল";
     $("hdT").setAttribute("aria-pressed",String(hd(td)));$("hdNote").hidden=!hd(td);
     let st=0,cur=suFull(td)?td:addDays(td,-1);while(suFull(cur)&&st<999){st++;cur=addDays(cur,-1)}
     const mon=td.slice(0,7);let tot=0;for(const k in sun){if(k.slice(0,7)===mon){const v=sday(k);tot+=act(k).filter(x=>mainDone(v,x.id)).length+v.x.length}}
     $("suSub").textContent=(st>=1?"টানা "+bn(st)+" দিন সব পূর্ণ · ":"")+"এই মাসে "+bn(tot)+" বার সুন্নাহ জীবিত করেছেন";
     const dow=(parse(td).getDay()+1)%7,sat=addDays(td,-dow);
     const box=$("suMain");box.innerHTML="";
+    if(!NT){const p=document.createElement("p");p.className="note";p.style.cssText="padding:10px 4px;margin:0";p.textContent=myK&&myK.length?"আপনার কাফেলার আমলের তালিকা শীঘ্রই আসছে ইনশাআল্লহ। ততদিন দুরুদ চালিয়ে যান।":"সেটিংস থেকে আপনার কাফেলা বেছে নিন।";box.appendChild(p)}
     AL.forEach(x=>{
       const on=mainDone(o,x.id),row=document.createElement("div");row.className="sit";
       const tk=document.createElement("button");tk.type="button";tk.className="tick";tk.setAttribute("aria-pressed",String(on));tk.textContent=on?"✓":"";tk.setAttribute("aria-label",x.t);
       const t=document.createElement("div");t.className="t";const b=document.createElement("b");b.textContent=x.t;const pq=document.createElement("p");pq.textContent=x.q;t.append(b);
       if(x.n){const pn=document.createElement("p");pn.className="note";pn.textContent=x.n;t.append(pn)}t.append(pq);
       if(x.id==="masnun"){const lk=document.createElement("button");lk.type="button";lk.className="pill";lk.textContent="সকাল-সন্ধ্যার আমল পড়ুন →";lk.style.cssText="margin-top:7px;background:var(--g);color:var(--on-g);border:0";lk.dataset.go="azkar";t.append(lk)}
-      if(x.auto){const d=durud100(td),pl=document.createElement("p");pl.className="live";pl.textContent="আজ: "+fmt(Math.min(d.t,100))+"/১০০ দুরুদ · ইব্রাহিম "+bn(Math.min(d.ib,10))+"/১০"+(on?" ✓":"");t.append(pl)}
+      if(x.auto){const pl=document.createElement("p");pl.className="live";let tx="";
+        if(x.auto==="zk50"||x.auto==="zkgoal"){const g=x.auto==="zk50"?50:ZIKR.goal;tx="আজ: "+bn(Math.min(zkGet(td),g))+"/"+bn(g)}
+        else if(x.auto==="daily")tx="আজ: "+fmt(Math.min(dayTotal(td),state.daily))+"/"+fmt(state.daily)+" দুরুদ";
+        else if(x.auto==="ib100")tx="আজ: দুরুদে ইব্রাহিম "+bn(Math.min(dayObj(td).ibrahim||0,100))+"/১০০";
+        else if(x.auto==="dmix"){const m=dmix(td);tx="ইব্রাহিম "+bn(Math.min(m.ib,50))+"/৫০ · শাফায়াত "+bn(Math.min(m.sf,20))+"/২০ · সাদাকা "+bn(Math.min(m.sd,20))+"/২০ · সংক্ষিপ্ত "+bn(Math.min(m.ot,10))+"/১০"}
+        else{const d=durud100(td);tx="আজ: "+fmt(Math.min(d.t,100))+"/১০০ দুরুদ · ইব্রাহিম "+bn(Math.min(d.ib,10))+"/১০"}
+        pl.textContent=tx+(on?" ✓":"");t.append(pl)}
       if(x.subs){
-        tk.onclick=()=>{const v=sday(td),ids=subsOf(x,td).map(z=>z[0]);v.s=on?v.s.filter(z=>!ids.includes(z)):[...new Set(v.s.concat(ids))];sSave(td,v);renderSunnah();if(doneCount(td)===NT)toast("মা শা আল্লহ! আজকের নিত্যদিনের সুন্নাহ পূর্ণ 🌿")};
+        tk.onclick=()=>{const v=sday(td),ids=subsOf(x,td).map(z=>z[0]);v.s=on?v.s.filter(z=>!ids.includes(z)):[...new Set(v.s.concat(ids))];sSave(td,v);renderSunnah();if(doneCount(td)===NT)toast("মা শা আল্লহ! আজকের আমল পূর্ণ 🌿")};
         const ss=document.createElement("div");ss.className="subs";
         subsOf(x,td).forEach(([sid,lab])=>{const sb=document.createElement("button");sb.type="button";sb.className="sub";const son=o.s.includes(sid);sb.setAttribute("aria-pressed",String(son));sb.textContent=(son?"✓ ":"")+lab;
           sb.onclick=()=>{const v=sday(td);v.s=v.s.includes(sid)?v.s.filter(z=>z!==sid):v.s.concat(sid);sSave(td,v);renderSunnah()};ss.appendChild(sb);if(sid==="mulk"){const lk=document.createElement("button");lk.type="button";lk.className="sub rdl";lk.textContent="📖 সূরা মুলক পড়ুন →";lk.dataset.go="mulk";ss.appendChild(lk)}});
         t.appendChild(ss);
-      }else if(x.auto)tk.onclick=()=>toast("দুরুদ গণনা থেকে নিজে থেকেই টিক হবে");
-      else tk.onclick=()=>{const v=sday(td);v.m=v.m.includes(x.id)?v.m.filter(z=>z!==x.id):v.m.concat(x.id);sSave(td,v);renderSunnah();if(doneCount(td)===NT)toast("মা শা আল্লহ! আজকের নিত্যদিনের সুন্নাহ পূর্ণ 🌿")};
+      }else if(x.auto)tk.onclick=()=>toast(x.auto.indexOf("zk")===0?"তাসবিহে গুনলে নিজে থেকেই টিক হবে":"দুরুদ গণনা থেকে নিজে থেকেই টিক হবে");
+      else if(x.wk)tk.onclick=()=>{if(on){for(let i=0;i<7;i++){const d=addDays(td,-i),v=sday(d);if(v.m.includes(x.id)){v.m=v.m.filter(z=>z!==x.id);sSave(d,v)}}}else{const v=sday(td);v.m=v.m.concat(x.id);sSave(td,v)}renderSunnah();if(doneCount(td)===NT)toast("মা শা আল্লহ! আজকের আমল পূর্ণ 🌿")};
+      else tk.onclick=()=>{const v=sday(td);v.m=v.m.includes(x.id)?v.m.filter(z=>z!==x.id):v.m.concat(x.id);sSave(td,v);renderSunnah();if(doneCount(td)===NT)toast("মা শা আল্লহ! আজকের আমল পূর্ণ 🌿")};
       const wk=document.createElement("div");wk.className="wk";
       for(let i=0;i<7;i++){const ds=addDays(sat,i),dot=document.createElement("i");if(mainDone(sday(ds),x.id))dot.className="on";if(ds===td)dot.classList.add("tdy");wk.appendChild(dot)}
       t.appendChild(wk);row.append(tk,t);box.appendChild(row);
@@ -1540,26 +1620,29 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
   function paintShDay(){const o=shOff==null?defaultShOff():shOff;document.querySelectorAll("#shDay .chip").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.d===o)))}
   $("shDay").onclick=async e=>{const b=e.target.closest(".chip");if(!b)return;shOff=+b.dataset.d;paintShDay();$("shImg").removeAttribute("src");await renderShare()};
   async function drawCard(ds,name){
+    const ACT=0;
     const BODY='"RD","Saw","BnNum","Hind Siliguri",sans-serif',DISP='"RD","Saw","BnNum","Noto Serif Bengali","Hind Siliguri",serif',AR='"ArComma","Uthmani","Amiri",serif';
     try{await Promise.all(['700 40px "Noto Serif Bengali"','800 40px "Noto Serif Bengali"','400 40px "Hind Siliguri"','600 40px "Hind Siliguri"','40px "Uthmani"','40px "BnNum"','40px "Saw"','40px "RD"'].map(f=>document.fonts.load(f,"অ১ﷺي")))}catch(e){}
     const img=await loadDome();
     const o=dayObj(ds),rows=DURUD.filter(x=>(o[x.id]||0)>0),t=dayTotal(ds),z=zkGet(ds),d=state.daily;
-    const sv=sday(ds),SA=act(ds),sDone=SA.filter(x=>mainDone(sv,x.id));
+    const kf=KMAP[cardK]||null,showZk=kf?cardK==="nusuk":zkOn,showSu=kf?cardK==="shamail":!zkOn;
+    const sv=sday(ds),SA=kf?actK(cardK,ds):act(ds),sDone=SA.filter(x=>mainDone(sv,x.id));
     const chipLb=x=>{const d=sDone.includes(x),sb=x.subs?subsOf(x,ds):null,k=sb?sb.filter(z=>sv.s.includes(z[0])).length:0;const nm=(d?"✓ ":"")+(SU_SHORT[x.id]||x.t),cn=sb&&!d?" "+bn(k)+"/"+bn(sb.length):"";return{d,part:!d&&k>0,nm,cn,lb:nm+cn}};
     const chipW=(m,o)=>{m.font="400 28px "+BODY;let w=m.measureText(o.nm).width;m.font="400 23px "+BODY;return w+(o.cn?m.measureText(o.cn).width:0)+40};
     let sRows=1;{const m=document.createElement("canvas").getContext("2d");let px=0;const lim=872;SA.forEach(x=>{const w=chipW(m,chipLb(x));if(px&&px+w>lim){sRows++;px=0}px+=w+14})}
-    const sH=zkOn?0:(104+sRows*62+52);
-    const W=1080,H=1250+Math.max(1,rows.length)*66+(name?0:-86)+sH-(zkOn?0:124);
+    const sH=showZk?0:showSu?(104+sRows*62+52):28;
+    const W=1080,H=(ACT?1270:1320)+Math.max(1,rows.length)*66+(name?0:-86)+sH-(showZk?0:124);
     const cv=document.createElement("canvas");cv.width=W;cv.height=H;const c=cv.getContext("2d");
-    const g=c.createRadialGradient(W/2,300,40,W/2,520,H*.9);g.addColorStop(0,"#2f9a64");g.addColorStop(.45,"#17603d");g.addColorStop(1,"#0b2e1e");
+    const g=c.createRadialGradient(W/2,300,40,W/2,520,H*.9);const GC=kf?kf.g:["#2f9a64","#17603d","#0b2e1e"];g.addColorStop(0,GC[0]);g.addColorStop(.45,GC[1]);g.addColorStop(1,GC[2]);
     c.fillStyle=g;c.fillRect(0,0,W,H);
     c.textAlign="center";c.textBaseline="alphabetic";
-    let y=70;const R=150,cx=W/2,cy=y+R+20;
+    let y=70;if(ACT){c.textAlign="center";c.fillStyle="#f6e2a2";c.font="700 28px "+BODY;c.fillText("SIRAH & SIYARIS SAHABA RESEARCH ACADEMY",W/2,58);c.fillStyle="rgba(255,255,255,.7)";c.font="italic 400 21px "+BODY;c.fillText("[ From the Prophetic legacy \u00A0ﷺ\u00A0 to Ummah Revival ]",W/2,92);y=120}
+    const R=150,cx=W/2,cy=y+R+20;
     c.beginPath();c.arc(cx,cy,R+26,0,7);c.fillStyle="rgba(214,178,94,.18)";c.fill();
     c.save();c.beginPath();c.arc(cx,cy,R,0,7);c.clip();
     if(img){const s=Math.max(2*R/img.width,2*R/img.height),w=img.width*s,h=img.height*s;c.drawImage(img,cx-w/2,cy-h/2,w,h)}else{c.fillStyle="#1d6b44";c.fill()}
     c.restore();c.beginPath();c.arc(cx,cy,R,0,7);c.lineWidth=9;c.strokeStyle="#d6b25e";c.stroke();
-    y=cy+R+62;c.fillStyle="#f6e2a2";c.font="600 34px "+BODY;c.fillText("দুরুদের সফর",cx,y);
+    y=cy+R+62;c.fillStyle="#f6e2a2";c.font="600 34px "+BODY;c.fillText(kf?"দুরুদের সফর · "+kf.name:"দুরুদের সফর",cx,y);
     if(name){y+=86;c.fillStyle="#fff";c.font="800 66px "+DISP;c.fillText(name,cx,y)}
     y+=82;c.fillStyle="#f6e2a2";c.font="56px "+AR;c.direction="rtl";c.fillText(YAWM_AR[parse(ds).getDay()],cx,y);c.direction="ltr";
     const pd=parse(ds),h=hijri(ds);
@@ -1574,13 +1657,13 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
     rows.forEach((x,i)=>{c.textAlign="left";c.fillStyle="#fff";c.fillText(x.name,bx+34,ry+46);c.textAlign="right";c.fillStyle="#f6e2a2";c.font="700 36px "+BODY;c.fillText(fmt(o[x.id]),bx+bw-34,ry+46);c.font="400 34px "+BODY;
       if(i<rows.length-1){c.strokeStyle="rgba(255,255,255,.15)";c.setLineDash([8,8]);c.lineWidth=2;c.beginPath();c.moveTo(bx+30,ry+66);c.lineTo(bx+bw-30,ry+66);c.stroke();c.setLineDash([])}
       ry+=66});
-    y+=bh+28;if(zkOn){rr(c,bx,y,bw,96,28);c.fillStyle="rgba(246,226,162,.14)";c.fill();c.strokeStyle="rgba(246,226,162,.5)";c.lineWidth=2;c.stroke();
+    y+=bh+28;if(showZk){rr(c,bx,y,bw,96,28);c.fillStyle="rgba(246,226,162,.14)";c.fill();c.strokeStyle="rgba(246,226,162,.5)";c.lineWidth=2;c.stroke();
     c.textAlign="left";c.fillStyle="#fff";c.font="600 34px "+BODY;c.fillText(ZIKR.name,bx+34,y+60);
     c.textAlign="right";c.fillStyle="#f6e2a2";c.font="700 36px "+BODY;c.fillText(fmt(z)+" / "+fmt(ZIKR.goal)+(z>=ZIKR.goal?" ✓":""),bx+bw-34,y+60);
     y+=96;}
-    else{const bhS=sH-28;rr(c,bx,y,bw,bhS,28);c.fillStyle="rgba(0,0,0,.2)";c.fill();
-      c.textAlign="left";c.fillStyle="#fff";c.font="600 34px "+BODY;c.fillText("নিত্যদিনের সুন্নাহ",bx+34,y+60);
-      if(hd(ds)){const tw=c.measureText("নিত্যদিনের সুন্নাহ").width;c.font="500 24px "+BODY;const lb="হায়েজরত",lw=c.measureText(lb).width+28,lx=bx+34+tw+16;
+    else if(showSu){const bhS=sH-28;rr(c,bx,y,bw,bhS,28);c.fillStyle="rgba(0,0,0,.2)";c.fill();
+      c.textAlign="left";c.fillStyle="#fff";c.font="600 34px "+BODY;c.fillText("আজকের আমল",bx+34,y+60);
+      if(hd(ds)){const tw=c.measureText("আজকের আমল").width;c.font="500 24px "+BODY;const lb="হায়েজরত",lw=c.measureText(lb).width+28,lx=bx+34+tw+16;
         rr(c,lx,y+30,lw,40,20);c.fillStyle="rgba(255,255,255,.12)";c.fill();c.strokeStyle="rgba(255,255,255,.35)";c.lineWidth=1.5;c.stroke();c.fillStyle="rgba(255,255,255,.85)";c.fillText(lb,lx+14,y+58)}
       c.textAlign="right";c.fillStyle="#f6e2a2";c.font="700 36px "+BODY;c.fillText(bn(sDone.length)+" / "+bn(SA.length)+(sDone.length===SA.length?" ✓":""),bx+bw-34,y+60);
       {let px=bx+34,py=y+104;c.font="400 28px "+BODY;c.textAlign="left";
@@ -1592,6 +1675,16 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
     y+=64;c.font="400 30px "+BODY;c.fillStyle="rgba(255,255,255,.78)";
     c.textAlign="left";c.fillText(goalMode==="daily"?"পূর্ণ দিন: "+bn(fullDays()):"মোট জমা: "+fmt(total()),bx+10,y);
     c.textAlign="right";c.fillText("দিন "+bn(Math.max(1,diff(state.start,ds)+1))+" · টানা "+bn(streak())+" দিন",bx+bw-10,y);
+    const ACS=1,AN="SIRAH & SIYARIS SAHABA RESEARCH ACADEMY",AT="[ From the Prophetic legacy \u00A0ﷺ\u00A0 to Ummah Revival ]";
+    if(ACS===1){y+=70;c.textAlign="center";c.font="700 27px "+BODY;const tw=c.measureText(AN).width+64;
+      rr(c,cx-tw/2,y-38,tw,56,28);c.fillStyle="#f6e2a2";c.fill();c.fillStyle=GC[2];c.fillText(AN,cx,y);
+      y+=50;c.fillStyle="rgba(255,255,255,.75)";c.font="italic 400 23px "+BODY;c.fillText(AT,cx,y)}
+    else if(ACS===3){y+=76;c.textAlign="center";c.fillStyle="#f6e2a2";c.font="700 30px "+BODY;c.fillText(AN,cx,y);const tw=c.measureText(AN).width;
+      c.strokeStyle="rgba(246,226,162,.7)";c.lineWidth=2;[[-1],[1]].forEach(([d])=>{c.beginPath();c.moveTo(cx+d*(tw/2+18),y-10);c.lineTo(cx+d*(tw/2+80),y-10);c.stroke();c.save();c.translate(cx+d*(tw/2+90),y-10);c.rotate(Math.PI/4);c.fillRect(-6,-6,12,12);c.restore()});
+      y+=42;c.fillStyle="rgba(255,255,255,.75)";c.font="italic 400 23px "+BODY;c.fillText(AT,cx,y)}
+    else if(!ACT){y+=78;c.textAlign="center";c.strokeStyle="rgba(246,226,162,.35)";c.lineWidth=1.5;c.beginPath();c.moveTo(cx-170,y-34);c.lineTo(cx+170,y-34);c.stroke();
+    c.fillStyle="#f6e2a2";c.font="600 27px "+BODY;c.fillText(AN,cx,y);
+    y+=40;c.fillStyle="rgba(255,255,255,.7)";c.font="italic 400 23px "+BODY;c.fillText(AT,cx,y)}
     return cv;
   }
   let shBlob=null;
@@ -1599,7 +1692,9 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
     const nm=(ls.get("durud-name")||"").trim(),cv=await drawCard(cardDay(),nm);
     $("shImg").src=cv.toDataURL("image/png");shBlob=await new Promise(r=>cv.toBlob(r,"image/png"));
   }
-  $("shareBtn").onclick=async()=>{shOff=null;paintShDay();const nm=(ls.get("durud-name")||"").trim();$("shNameBox").hidden=!!nm;$("shName").value=nm;
+  let cardK=null;
+  function paintShK(){const bx=$("shK"),ks=myK||[];bx.hidden=ks.length<2;bx.innerHTML="";ks.forEach(id=>{const k=KMAP[id],x=document.createElement("button");x.type="button";x.style.setProperty("--kc",k.dot);x.setAttribute("aria-pressed",String(cardK===id));x.innerHTML="<i></i><span></span>";x.lastChild.textContent=k.name;x.onclick=async()=>{cardK=id;paintShK();$("shImg").removeAttribute("src");await renderShare()};bx.appendChild(x)})}
+  $("shareBtn").onclick=async()=>{shOff=null;paintShDay();if(!cardK||!inK(cardK))cardK=(myK&&myK[0])||null;paintShK();const nm=(ls.get("durud-name")||"").trim();$("shNameBox").hidden=!!nm;$("shName").value=nm;
     $("shareModal").hidden=false;$("shImg").removeAttribute("src");await renderShare()};
   $("shName").onchange=async e=>{ls.set("durud-name",e.target.value.trim());await renderShare()};
   const shFile=()=>new File([shBlob],"durud-"+cardDay()+".png",{type:"image/png"});
@@ -1654,6 +1749,18 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
     }catch(x){toast("রিস্টোর করা যায়নি");return}
     toast("রিস্টোর হয়েছে ✓");setTimeout(()=>location.reload(),700);
   };
+
+  /* ---------- কাফেলা বাছাই ---------- */
+  let kfDraft=[];
+  function paintKf(){const L=$("kfList");L.innerHTML="";KAFELAS.forEach(k=>{const b=document.createElement("button"),on=kfDraft.includes(k.id);b.type="button";b.className="kfi";b.style.setProperty("--kc",k.dot);b.setAttribute("aria-pressed",String(on));
+    b.innerHTML='<span class="kd"></span><span><b></b><small></small></span><span class="kc">'+(on?"✓":"")+'</span>';b.querySelector("b").textContent=k.full;b.querySelector("small").textContent=k.sub;
+    b.onclick=()=>{kfDraft=on?kfDraft.filter(z=>z!==k.id):kfDraft.concat(k.id);$("kfErr").hidden=true;paintKf()};L.appendChild(b)})}
+  function openKf(){kfDraft=(myK||[]).slice();if(!kfDraft.length){const kk=kfNorm(K);if(kk)kfDraft=[kk]}paintKf();$("kfErr").hidden=true;$("kfModal").hidden=false}
+  $("kfOpen").onclick=()=>openKf();
+  $("kfGo").onclick=()=>{if(!kfDraft.length){$("kfErr").hidden=false;return}
+    myK=KAFELAS.map(k=>k.id).filter(id=>kfDraft.includes(id));ls.set("durud-kafela",JSON.stringify(myK));
+    zkOn=inK("nusuk")||inK("shamail");ls.set("durud-zk",zkOn?"1":"0");zkGoalFix();if(!zkOn&&zMode)setZMode(false);applyZk();
+    $("kfModal").hidden=true;renderSettings();render();try{renderSunnah()}catch(e){}toast("কাফেলা ঠিক করা হয়েছে ✓")};
   /* ---------- settings ---------- */
   const DAILY_OPTS=[100,300,500,1000,2000],GOAL_OPTS=[10000,25000,50000,100000];
   function paintChips(id,opts,cur){const el=$(id);if(!el.childElementCount){opts.forEach(v=>{const b=document.createElement("button");b.type="button";b.className="chip";b.dataset.v=v;b.textContent=fmt(v);el.appendChild(b)})}
@@ -1666,7 +1773,7 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
     document.querySelectorAll("#dayModeChips .chip").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===dayMode)));
     document.querySelectorAll("#hijChips .chip").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.v===hijAdj)));
     {const h=hijri(todayStr());$("hijNow").textContent=h?"অ্যাপে আজ: "+h.txt+" — এলাকার তারিখের সাথে না মিললে বদলে নিন":"এই ফোনে হিজরি তারিখ দেখানো যাচ্ছে না"}$("dailyIn").value=state.daily;$("goalIn").value=state.goal;$("startIn").value=state.start;
-    $("zkT").setAttribute("aria-pressed",String(zkOn));$("soundT").setAttribute("aria-pressed",String(prefs.sound));$("vibT").setAttribute("aria-pressed",String(prefs.vib));
+    $("zkT").setAttribute("aria-pressed",String(zkOn));$("kfNow").textContent=myK&&myK.length?myK.map(k=>KMAP[k].name).join(", "):"এখনো বাছাই করা হয়নি";$("soundT").setAttribute("aria-pressed",String(prefs.sound));$("vibT").setAttribute("aria-pressed",String(prefs.vib));
     {const perm=pushOK?Notification.permission:"x";$("notifT").setAttribute("aria-pressed",String(notifOn&&perm==="granted"));
      $("notifMsg").textContent=!pushOK?"এই ফোনে চালু করা যাচ্ছে না। iPhone হলে আগে অ্যাপটা Home Screen-এ যোগ করুন।":perm==="denied"?"ফোনের সেটিংসে এই অ্যাপের নোটিফিকেশন বন্ধ আছে, সেখান থেকে চালু করুন।":"সকাল ১০টা আর মাগরিবের দেড় ঘণ্টা আগে"}
     document.querySelectorAll(".sw").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.theme===theme)));
@@ -1759,6 +1866,7 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
   history.replaceState(null,"");
   showRaw("home");
   if(firstRun){paintSetup();$("setup").hidden=false}else persist();
+  if(!myK)openKf();
   if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
 })();
 </script>
