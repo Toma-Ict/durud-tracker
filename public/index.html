@@ -1116,11 +1116,12 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
   /* ---------- pronunciation audio: files in audio/<id>.mp3; buttons stay hidden until a file exists ---------- */
   /* audio: downloaded once into the "durud-audio" cache, then played from the phone (works offline) */
   const AUDIO_IDS=["chhoto","salatsalam","ibrahim","muhammad","sadaqah","shafaat","ahlebayt","ibnmasud","sallallahu"];
+  const AUDIO_V={ibnmasud:2}; /* রেকর্ড বদলালে এখানে সংখ্যা বাড়ান, তাহলে ফোনে জমা পুরোনোটা বাদ দিয়ে নতুনটা নামবে */
   const audioOk={};AUDIO_IDS.forEach(id=>audioOk[id]=true);
   let player=null, playingId=null, loadingId=null, playUrl=null;
   function stopAudio(){if(player){player.pause();player=null}if(playUrl){URL.revokeObjectURL(playUrl);playUrl=null}playingId=null;loadingId=null;paintPlay()}
   async function audioBlob(id){
-    const url="audio/"+id+".mp3";
+    const url="audio/"+id+".mp3"+(AUDIO_V[id]?"?v="+AUDIO_V[id]:"");
     try{const c=await caches.open("durud-audio");let r=await c.match(url);
       if(!r){const f=await fetch(url);if(!f.ok)throw 0;await c.put(url,f.clone());r=f}
       return await r.blob();

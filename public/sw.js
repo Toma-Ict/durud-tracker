@@ -3,7 +3,7 @@
 //  - fonts, pictures, icons are kept on the phone and never downloaded again
 //    (to change one of these files, give it a NEW file name)
 //  - on an app update, files already on the phone are copied over instead of downloaded again
-const CACHE = "durud-v56";
+const CACHE = "durud-v57";
 const PAGE = ["./", "index.html"];
 const STATIC = ["manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "dome.jpg", "hero.jpg", "uthmani.woff2", "saw.woff2", "rd.woff2", "quran.woff2", "splash.webp", "arcomma.woff2", "badge-96.png", "bn-num-400.woff2", "bn-num-500.woff2", "bn-num-600.woff2", "bn-num-700.woff2"];
 
