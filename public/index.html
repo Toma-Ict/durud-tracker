@@ -829,8 +829,8 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
   /* ---------- কাফেলা: একটা অ্যাপ, ভেতরে একাধিক কাফেলা ---------- */
   const KAFELAS=[
     {id:"nusuk",name:"নুসুক",full:"'নুসুক' — বাইতুল্লহ'র দিকে এক কদম",sub:"দুরুদ ও দু'আ কবুলের সিক্রেট",dot:"#355e3b",g:["#4f7a55","#355e3b","#142618"]},
-    {id:"shamail",name:"শামাঈলুত তিরমিযী",full:"শামাঈলুত তিরমিযী",sub:"দুরুদ ও কাফেলার আমল",dot:"#0b5d27",g:["#1f7a3d","#0b5d27","#04260f"]},
-    {id:"ramadan",name:"আমার রমাদ্বন",full:"আমার রমাদ্বন",sub:"আমলের তালিকা শীঘ্রই আসছে",dot:"#4f7942",g:["#6e9c5e","#4f7942","#1d3318"]}
+    {id:"shamail",name:"শামাঈলুত তিরমিযী",full:"শামাঈলুত তিরমিযী",sub:"দুরুদ ও নিত্যদিনের সুন্নাহ",dot:"#0b5d27",g:["#1f7a3d","#0b5d27","#04260f"]},
+    {id:"ramadan",name:"আমার রমাদ্বন",full:"আমার রমাদ্বন",sub:"দুরুদ ও রজব থেকে রমাদ্বনের আমল",dot:"#4f7942",g:["#6e9c5e","#4f7942","#1d3318"]}
   ];
   const KMAP={};KAFELAS.forEach(k=>KMAP[k.id]=k);
   const kfNorm=k=>k==="sunnah"||k==="shamail"?"shamail":k==="ramadan"?"ramadan":k==="nusuk"?"nusuk":null;
@@ -842,7 +842,7 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
     if(myK)ls.set("durud-kafela",JSON.stringify(myK));
   }
   const inK=id=>!!myK&&myK.includes(id);
-  let zkOn=!myK||inK("nusuk")||inK("shamail");
+  let zkOn=!myK||inK("nusuk")||inK("ramadan");
   let zMode=zkOn&&ls.get("durud-tmode")==="zikr";
   const ZIKR={name:"দু'আ কবুলের সিক্রেট",goal:100,
     ar:"لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلٰى كُلِّ شَيْءٍ قَدِيرٌ",
@@ -1269,7 +1269,7 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
     ["মানুষের সাথে",[["m1","হাসিমুখে সাক্ষাৎ","মুসলিম ২৬২৬"],["m2","হাঁচির জবাব দেওয়া","বুখারি ৬২২৪"],["m3","অসুস্থের খোঁজ নেওয়া","মুসলিম ২৫৬৮"],["m4","হাদিয়া দেওয়া","আল-আদাবুল মুফরাদ ৫৯৪"],["m5","আত্মীয়ের খোঁজ নেওয়া","বুখারি ৫৯৮৬"],["m6","রাগ হলে চুপ থাকা বা বসে পড়া","আবু দাউদ ৪৭৮২"]]],
     ["ঘর ও অন্যান্য",[["h1","ঘরের কাজে সাহায্য করা","বুখারি ৬৭৬"],["h2","সোমবার ও বৃহস্পতিবারের রোজা","তিরমিযি ৭৪৭"]]]
   ];
-  /* শামাঈলুত তিরমিযী: রজব ১৪৪৮ সপ্তাহ ১ (হিজরি তারিখ ধরে নিজে বদলায়) */
+  /* আমার রমাদ্বন: রজব ১৪৪৮ সপ্তাহ ১ (তারিখ ধরে নিজে বদলায়) */
   const SH_R1=[
     {id:"r_iman",t:"ঈমান পর্যালোচনা ও নবায়ন",n:"কমপক্ষে ১০ মিনিট নিজের ঈমান নিয়ে পর্যালোচনা, এরপর কালিমা পড়ে ঈমান নবায়ন",q:"“আমরা কুরআন শেখার আগে ঈমানের শিক্ষা গ্রহণ করেছিলাম।” — জুনদুব ইবনু আবদুল্লহ ﵁ · ইবনে মাজাহ ৬১"},
     {id:"r_quran",hx:1,t:"কুরআন",n:"প্রতিদিন নিজের পছন্দমতো তিলাওয়াতের সাথে এই চারটা",q:"রাতে সূরা বাক্বারার শেষ ২ আয়াত পড়লে তা যথেষ্ট হবে · বুখারি ৫০০৯",subs:[["q_baq","সূরা বাক্বারার শেষ ২ আয়াত (রাতে)"],["q_hashr","সূরা হাশরের শেষ ৩ আয়াত"],["q_imran","সূরা আলি ইমরানের ২৬-২৭ নম্বর আয়াত"],["mulk","সূরা মুলক (রাতে)"]]},
@@ -1283,15 +1283,15 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
     {id:"awwal",hx:1,t:"আওয়াল ওয়াক্তে সালাত",q:"আল্লহর কাছে সবচেয়ে প্রিয় আমল: সময়মতো সালাত · বুখারি ৫২৭",subs:[["fajr","ফজর"],["zuhr","যোহর"],["asr","আসর"],["magh","মাগরিব"],["isha","ইশা"]]},
     {id:"r_zk50",auto:"zk50",t:"৫০ বার দু'আ কবুলের সিক্রেট",q:"তাসবিহে গোনা থেকে নিজে থেকেই টিক হবে"},
     {id:"r_durud",auto:"dmix",t:"দুরুদ",n:"দুরুদে ইব্রাহিম ৫০ · শাফায়াত লাভের দুরুদ ২০ · সাদাকার সওয়াবের দুরুদ ২০ · যেকোনো সংক্ষিপ্ত দুরুদ ১০",q:"দুরুদ গণনা থেকে নিজে থেকেই টিক হবে"},
-    {id:"r_sadaqah",t:"কমপক্ষে ১৮ টাকা সাদাকাহ",n:"সম্ভব না হলে ঘরে আল্লহর বক্সে রোজ রাখুন, মাস শেষে অন্তত ৩০ টাকা দান",q:"রজব থেকে রমাদ্বন পর্যন্ত প্রতিদিন"}
+    {id:"r_sadaqah",t:"কমপক্ষে ১ টাকা সাদাকাহ",n:"মোবাইল ব্যাংকিংয়ে সম্ভব না হলে ঘরে আল্লহর বক্সে রোজ ১ টাকা রাখুন, মাস শেষে অন্তত ৩০ টাকা দান",q:"রজব থেকে রমাদ্বন পর্যন্ত প্রতিদিন"}
   ];
   const NU_LIST=[
     {id:"n_daily",auto:"daily",t:"দৈনিক দুরুদের লক্ষ্য",q:"দুরুদ গণনা থেকে নিজে থেকেই টিক হবে"},
     {id:"n_zk",auto:"zkgoal",t:"দু'আ কবুলের সিক্রেট",q:"তাসবিহে গোনা থেকে নিজে থেকেই টিক হবে"}
   ];
   /* রজব ১৪৪৮ থেকে শামাঈলের নতুন তালিকা; তার আগের দিনগুলো পুরোনো নিত্যদিনের সুন্নাহ দিয়ে হিসাব হয় */
-  const shNew=ds=>ds>="2026-12-11"; /* ১ রজব ১৪৪৮ (বাংলাদেশ) = ১১ ডিসেম্বর, জাতীয় চাঁদ দেখা কমিটি; ফোনের হিজরি হিসাবের ওপর নির্ভর না করে তারিখ দিয়ে */
-  const kfList=(k,ds)=>k==="nusuk"?NU_LIST:k==="shamail"?(shNew(ds)?SH_R1:SMAIN):[];
+  const rmNew=ds=>ds>="2026-12-11"; /* ১ রজব ১৪৪৮ (বাংলাদেশ) = ১১ ডিসেম্বর, জাতীয় চাঁদ দেখা কমিটি; ফোনের হিজরি হিসাবের ওপর নির্ভর না করে তারিখ দিয়ে */
+  const kfList=(k,ds)=>k==="nusuk"?NU_LIST:k==="shamail"?SMAIN:k==="ramadan"?(rmNew(ds)?SH_R1:[]):[];
   const ALLITEMS={};[...SMAIN,...SH_R1,...NU_LIST].forEach(x=>{if(!ALLITEMS[x.id])ALLITEMS[x.id]=x});
   Object.assign(SU_SHORT,SU_SHORT_K);
   const SKEY="durud-sunnah-v1";
@@ -1308,7 +1308,7 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
   try{const td=todayStr();if(haid.on&&!hd(td)){haid.days.push(td);hSave()}}catch(e){}
   const actK=(k,ds)=>kfList(k,ds).filter(x=>hd(ds)?!x.hx:!x.ho);
   const act=ds=>{const out=[],seen={};(myK||[]).forEach(k=>actK(k,ds).forEach(x=>{if(!seen[x.id]){seen[x.id]=1;out.push(x)}}));return out};
-  const kfPhase=ds=>(myK||[]).map(k=>k+":"+(k==="shamail"&&shNew(ds)?"r1":"a")).join(",");
+  const kfPhase=ds=>(myK||[]).map(k=>k+":"+(k==="ramadan"&&rmNew(ds)?"r1":"a")).join(",");
   const wkDone=(ds,id)=>{const ph=kfPhase(ds);for(let i=0;i<7;i++){const d=addDays(ds,-i);if(kfPhase(d)!==ph)break;if(sday(d).m.includes(id))return true}return false};
   const dmix=ds=>{const d=dayObj(ds),ib=d.ibrahim||0,sf=d.shafaat||0,sd=d.sadaqah||0;let ot=0;for(const k in d)if(!["ibrahim","shafaat","sadaqah"].includes(k))ot+=d[k]||0;return{ib,sf,sd,ot,ok:ib>=50&&sf>=20&&sd>=20&&ot>=10}};
   const subsOf=(x,ds)=>x.subs.filter(z=>!(z[2]&&hd(ds)));
@@ -1625,7 +1625,7 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
     try{await Promise.all(['700 40px "Noto Serif Bengali"','800 40px "Noto Serif Bengali"','400 40px "Hind Siliguri"','600 40px "Hind Siliguri"','40px "Uthmani"','40px "BnNum"','40px "Saw"','40px "RD"'].map(f=>document.fonts.load(f,"অ১ﷺي")))}catch(e){}
     const img=await loadDome();
     const o=dayObj(ds),rows=DURUD.filter(x=>(o[x.id]||0)>0),t=dayTotal(ds),z=zkGet(ds),d=state.daily;
-    const kf=KMAP[cardK]||null,showZk=kf?cardK==="nusuk":zkOn,showSu=kf?cardK==="shamail":!zkOn;
+    const kf=KMAP[cardK]||null,showZk=kf?cardK==="nusuk":zkOn,showSu=kf?(cardK==="shamail"||cardK==="ramadan"):!zkOn;
     const sv=sday(ds),SA=kf?actK(cardK,ds):act(ds),sDone=SA.filter(x=>mainDone(sv,x.id));
     const chipLb=x=>{const d=sDone.includes(x),sb=x.subs?subsOf(x,ds):null,k=sb?sb.filter(z=>sv.s.includes(z[0])).length:0;const nm=(d?"✓ ":"")+(SU_SHORT[x.id]||x.t),cn=sb&&!d?" "+bn(k)+"/"+bn(sb.length):"";return{d,part:!d&&k>0,nm,cn,lb:nm+cn}};
     const chipW=(m,o)=>{m.font="400 28px "+BODY;let w=m.measureText(o.nm).width;m.font="400 23px "+BODY;return w+(o.cn?m.measureText(o.cn).width:0)+40};
@@ -1662,8 +1662,8 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
     c.textAlign="right";c.fillStyle="#f6e2a2";c.font="700 36px "+BODY;c.fillText(fmt(z)+" / "+fmt(ZIKR.goal)+(z>=ZIKR.goal?" ✓":""),bx+bw-34,y+60);
     y+=96;}
     else if(showSu){const bhS=sH-28;rr(c,bx,y,bw,bhS,28);c.fillStyle="rgba(0,0,0,.2)";c.fill();
-      c.textAlign="left";c.fillStyle="#fff";c.font="600 34px "+BODY;c.fillText("আজকের আমল",bx+34,y+60);
-      if(hd(ds)){const tw=c.measureText("আজকের আমল").width;c.font="500 24px "+BODY;const lb="হায়েজরত",lw=c.measureText(lb).width+28,lx=bx+34+tw+16;
+      c.textAlign="left";c.fillStyle="#fff";c.font="600 34px "+BODY;c.fillText(cardK==="shamail"?"নিত্যদিনের সুন্নাহ":"আজকের আমল",bx+34,y+60);
+      if(hd(ds)){const tw=c.measureText(cardK==="shamail"?"নিত্যদিনের সুন্নাহ":"আজকের আমল").width;c.font="500 24px "+BODY;const lb="হায়েজরত",lw=c.measureText(lb).width+28,lx=bx+34+tw+16;
         rr(c,lx,y+30,lw,40,20);c.fillStyle="rgba(255,255,255,.12)";c.fill();c.strokeStyle="rgba(255,255,255,.35)";c.lineWidth=1.5;c.stroke();c.fillStyle="rgba(255,255,255,.85)";c.fillText(lb,lx+14,y+58)}
       c.textAlign="right";c.fillStyle="#f6e2a2";c.font="700 36px "+BODY;c.fillText(bn(sDone.length)+" / "+bn(SA.length)+(sDone.length===SA.length?" ✓":""),bx+bw-34,y+60);
       {let px=bx+34,py=y+104;c.font="400 28px "+BODY;c.textAlign="left";
@@ -1759,7 +1759,7 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
   $("kfOpen").onclick=()=>openKf();
   $("kfGo").onclick=()=>{if(!kfDraft.length){$("kfErr").hidden=false;return}
     myK=KAFELAS.map(k=>k.id).filter(id=>kfDraft.includes(id));ls.set("durud-kafela",JSON.stringify(myK));
-    zkOn=inK("nusuk")||inK("shamail");ls.set("durud-zk",zkOn?"1":"0");zkGoalFix();if(!zkOn&&zMode)setZMode(false);applyZk();
+    zkOn=inK("nusuk")||inK("ramadan");ls.set("durud-zk",zkOn?"1":"0");zkGoalFix();if(!zkOn&&zMode)setZMode(false);applyZk();
     $("kfModal").hidden=true;renderSettings();render();try{renderSunnah()}catch(e){}toast("কাফেলা ঠিক করা হয়েছে ✓")};
   /* ---------- settings ---------- */
   const DAILY_OPTS=[100,300,500,1000,2000],GOAL_OPTS=[10000,25000,50000,100000];
