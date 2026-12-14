@@ -218,6 +218,10 @@ button{font:inherit;color:inherit}
 .mkflow{font-size:27px;line-height:2.5;text-align:justify;text-align-last:center}.mkbism{text-align:center;font-size:28px;line-height:2.2;margin:0 0 6px;color:var(--accent)}
 .mkbn p{font-size:14.5px;line-height:1.75;margin:8px 0 0}.mkbn p b{color:var(--g)}
 .subs .sub.rdl{background:var(--g);color:var(--on-g);border-color:var(--g);font-weight:700}
+.kfrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;border:1.5px solid var(--g);border-radius:16px;padding:13px 14px;margin:2px 0 8px;background:color-mix(in srgb,var(--g) 10%,var(--card));box-shadow:0 2px 10px color-mix(in srgb,var(--g) 18%,transparent)}
+.kfrow .kfrd{width:14px;height:14px;border-radius:50%;flex:none;background:var(--kc,var(--g))}.kfrow .kfrt{flex:1;min-width:0}.kfrow b{display:block;font-size:15.5px}.kfrow small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.kfrow .kfra{font-size:30px;line-height:1;color:var(--g);flex:none;margin-right:2px}
+.kfnone{width:100%;font:inherit;color:var(--muted);background:none;border:1.5px dashed var(--line);border-radius:16px;padding:11px 13px;cursor:pointer;text-align:center}.kfnone[aria-pressed="true"]{color:inherit;border-style:solid;border-color:var(--g);background:color-mix(in srgb,var(--g) 8%,var(--card))}
 .kfi{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:12px 13px;cursor:pointer;color:inherit;font:inherit}
 .kfi[aria-pressed="true"]{border-color:var(--kc);background:color-mix(in srgb,var(--kc) 12%,var(--card))}
 .kfi .kd{width:16px;height:16px;border-radius:50%;background:var(--kc);flex:none}.kfi b{display:block;font-size:15px}.kfi small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
@@ -594,6 +598,7 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
 <div class="modal sheet" id="settings" hidden role="dialog" aria-modal="true" aria-labelledby="setT">
   <div class="mcard">
     <h2 id="setT">সেটিংস</h2>
+    <button class="kfrow" type="button" id="kfOpen"><span class="kfrd" id="kfDot"></span><span class="kfrt"><b>আমার কাফেলা</b><small id="kfNow"></small></span><span class="kfra" aria-hidden="true">›</span></button><button class="toggle" type="button" id="zkT" hidden aria-pressed="false"></button>
     <div class="field"><span>Theme</span><div class="themes" id="themes">
       <button class="sw" type="button" data-theme="mint"><i style="background:linear-gradient(135deg,#eaf4ee 50%,#1d6b44 50%)"></i>হালকা সবুজ</button>
       <button class="sw" type="button" data-theme="deep"><i style="background:linear-gradient(135deg,#0a261c 50%,#d6b25e 50%)"></i>গাঢ় সবুজ</button>
@@ -616,7 +621,6 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
     <div class="field"><span>হিজরি তারিখ</span><div class="chips" id="hijChips"><button class="chip" type="button" data-v="-2">−২</button><button class="chip" type="button" data-v="-1">−১ (বাংলাদেশ)</button><button class="chip" type="button" data-v="0">০ (সৌদি)</button><button class="chip" type="button" data-v="1">+১</button></div>
       <small style="color:var(--muted)" id="hijNow"></small></div>
     <label class="rowline"><span style="font-weight:600">শুরুর তারিখ</span><input class="inp" type="date" id="startIn"></label>
-    <div class="rowline" style="flex-wrap:nowrap;gap:12px"><span style="font-weight:600;flex:1;min-width:0">আমার কাফেলা<small id="kfNow" style="display:block;font-weight:400;color:var(--muted);font-size:12.5px"></small></span><button class="btn" type="button" id="kfOpen">বদলান</button><button class="toggle" type="button" id="zkT" hidden aria-pressed="false"></button></div>
     <div class="rowline"><span style="font-weight:600">তাসবিহে শব্দ</span><button class="toggle" type="button" id="soundT" aria-pressed="false" aria-label="তাসবিহে শব্দ"></button></div>
     <div class="rowline"><span style="font-weight:600">তাসবিহে কম্পন</span><button class="toggle" type="button" id="vibT" aria-pressed="true" aria-label="তাসবিহে কম্পন"></button></div>
     <div class="rowline" id="notifRow" hidden><span style="font-weight:600">দিনে দুইবার মনে করানো<small id="notifMsg" style="display:block;font-weight:400;color:var(--muted);font-size:12.5px"></small></span><button class="toggle" type="button" id="notifT" aria-pressed="false" aria-label="দিনে দুইবার মনে করানো"></button></div>
@@ -658,9 +662,10 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
   <div class="mcard">
     <p style="margin:0;text-align:center;font-size:12.5px;letter-spacing:.3px;color:var(--muted)"><b style="display:block;font-size:14px;color:var(--g);letter-spacing:.6px">SIRAH &amp; SIYARIS SAHABA RESEARCH ACADEMY</b>এর চলমান কাফেলাসমূহ</p>
     <h2 id="kfT" style="margin:4px 0 0;font-size:19px">কোন কাফেলায় যুক্ত আছেন?</h2>
-    <p style="margin:2px 0 4px;color:var(--muted);font-size:13.5px">একাধিক বাছতে পারেন। পরে সেটিংস থেকে বদলানো যাবে।</p>
+    <p style="margin:2px 0 4px;color:var(--muted);font-size:13.5px">একাধিক বাছতে পারেন, কোনোটায় না থাকলে নিচের "শুধু দুরুদ পড়ব" চাপুন। পরে সেটিংস থেকে বদলানো যাবে।</p>
     <div id="kfList" style="display:flex;flex-direction:column;gap:9px"></div>
-    <p id="kfErr" style="margin:0;color:#c0392b;font-size:13px" hidden>অন্তত একটা কাফেলা বেছে নিন</p>
+    <button class="kfnone" type="button" id="kfNone" aria-pressed="false">কোনো কাফেলায় নেই, শুধু দুরুদ পড়ব</button>
+    <p id="kfErr" style="margin:0;color:#c0392b;font-size:13px" hidden>একটা কাফেলা বাছুন, অথবা "শুধু দুরুদ পড়ব" চাপুন</p>
     <button class="btn primary" id="kfGo" type="button" style="align-self:stretch">বিসমিল্লাহ, শুরু করি</button>
     <p style="margin:2px 0 0;text-align:center;font-size:12.5px;font-style:italic;color:var(--muted)">[ From the Prophetic legacy&nbsp;ﷺ&nbsp; to Ummah Revival ]</p>
   </div>
@@ -712,6 +717,45 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
   const prettyW=s=>WD[parse(s).getDay()]+", "+pretty(s);
   const $=id=>document.getElementById(id);
   const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+  /* ---------- পুরনো হিসাব যোগ (merge): পুরনো লিংক থেকে আসা বা ব্যাকআপ ফাইলের হিসাব এখনকার হিসাবের সাথে যোগ হয়, কিছু মোছে না ---------- */
+  function bkMerge(b){
+    const D=b.data||{},J=(x,d)=>{try{const v=JSON.parse(x);return v==null?d:v}catch(e){return d}};
+    const id=String(b.id||b.at||"");const seen=J(ls.get("durud-imported"),[]);
+    if(id&&seen.includes(id))return {dup:true};
+    let addT=0,addN=0;
+    /* দুরুদ ও যিকর: একই দিনের সংখ্যা যোগ */
+    const oS=J(D["durud-lakh-v1"],null);
+    if(oS&&oS.days){
+      const cS=J(ls.get("durud-lakh-v1"),null);
+      const norm=v=>typeof v==="number"?(v>0?{ibrahim:v}:null):(v&&typeof v==="object"?v:null);
+      for(const k in oS.days){const v=norm(oS.days[k]);if(!v)continue;const t=Object.values(v).reduce((a,x)=>a+(+x||0),0);if(t>0){addT+=t;addN++}}
+      if(!cS||!cS.start){ls.set("durud-lakh-v1",JSON.stringify(oS))}
+      else{cS.days=cS.days||{};cS.zk=cS.zk||{};
+        for(const k in oS.days){const v=norm(oS.days[k]);if(!v)continue;const c=norm(cS.days[k])||{};for(const d in v)c[d]=(+c[d]||0)+(+v[d]||0);cS.days[k]=c}
+        const oz=oS.zk||{};for(const k in oz)cS.zk[k]=(+cS.zk[k]||0)+(+oz[k]||0);
+        if(oS.start&&oS.start<cS.start)cS.start=oS.start;
+        cS.medals=[...new Set([...(cS.medals||[]),...(oS.medals||[])])];cS.dmed=[...new Set([...(cS.dmed||[]),...(oS.dmed||[])])];
+        ls.set("durud-lakh-v1",JSON.stringify(cS))}
+    }
+    /* সুন্নাহ/আমলের টিক: যেকোনোটায় টিক থাকলে টিক থাকবে */
+    const oU=J(D["durud-sunnah-v1"],null);
+    if(oU&&typeof oU==="object"){const cU=J(ls.get("durud-sunnah-v1"),{});
+      for(const k in oU){const o=oU[k]||{},c=cU[k]||{};const u=f=>[...new Set([...(c[f]||[]),...(o[f]||[])])];cU[k]=Object.assign({},o,c,{m:u("m"),s:u("s"),x:u("x")})}
+      ls.set("durud-sunnah-v1",JSON.stringify(cU))}
+    /* হায়েজের দিন: দুই জায়গার দিন মিলিয়ে */
+    const oH=J(D["durud-haid"],null);
+    if(oH&&Array.isArray(oH.days)){const cH=J(ls.get("durud-haid"),{on:!!oH.on,days:[]});cH.days=[...new Set([...(cH.days||[]),...oH.days])].sort();ls.set("durud-haid",JSON.stringify(cH))}
+    /* বাকি সেটিংস: এখানে না থাকলে তবেই নেওয়া হবে */
+    for(const k in D){if(k.indexOf("durud-")!==0||typeof D[k]!=="string")continue;if(["durud-lakh-v1","durud-sunnah-v1","durud-haid","durud-imported"].includes(k))continue;if(ls.get(k)==null)ls.set(k,D[k])}
+    if(id){seen.push(id);ls.set("durud-imported",JSON.stringify(seen.slice(-50)))}
+    return {t:addT,n:addN};
+  }
+  let importMsg=null;
+  try{const h=location.hash||"";if(h.indexOf("#import=")===0){
+    const b64=h.slice(8).replace(/-/g,"+").replace(/_/g,"/");const bin=atob(b64);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+    const b=JSON.parse(new TextDecoder().decode(u));
+    if(b&&b.app==="durud-sofor"&&b.data){const r=bkMerge(b);importMsg=r.dup?"পুরনো হিসাব আগেই যোগ করা হয়েছিল ✓":"পুরনো হিসাব যোগ হয়েছে ✓ ("+r.n+" দিনের "+r.t+" দুরুদ)"}
+    history.replaceState(null,"",location.pathname+location.search)}}catch(e){importMsg="পুরনো হিসাব আনা যায়নি, আবার চেষ্টা করুন";try{history.replaceState(null,"",location.pathname+location.search)}catch(x){}}
   let maghrib=ls.get("durud-maghrib")||"18:00";
   const pushOK="serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;
   let notifOn=ls.get("durud-notif")==="1";
@@ -828,21 +872,25 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
   if(K&&!ls.get("durud-k")){ls.set("durud-k",K);if(K==="sunnah")ls.set("durud-zk","0");if(K==="nusuk")ls.set("durud-zk","1")}
   /* ---------- কাফেলা: একটা অ্যাপ, ভেতরে একাধিক কাফেলা ---------- */
   const KAFELAS=[
-    {id:"nusuk",name:"নুসুক",full:"'নুসুক' — বাইতুল্লহ'র দিকে এক কদম",sub:"দুরুদ ও দু'আ কবুলের সিক্রেট",dot:"#355e3b",g:["#4f7a55","#355e3b","#142618"]},
     {id:"shamail",name:"শামাঈলুত তিরমিযী",full:"শামাঈলুত তিরমিযী",sub:"দুরুদ ও নিত্যদিনের সুন্নাহ",dot:"#0b5d27",g:["#1f7a3d","#0b5d27","#04260f"]},
-    {id:"ramadan",name:"আমার রমাদ্বন",full:"আমার রমাদ্বন",sub:"দুরুদ ও রজব থেকে রমাদ্বনের আমল",dot:"#4f7942",g:["#6e9c5e","#4f7942","#1d3318"]}
+    {id:"nusuk",name:"নুসুক",full:"'নুসুক' — বাইতুল্লহ'র দিকে এক কদম",sub:"দুরুদ ও দু'আ কবুলের সিক্রেট",dot:"#355e3b",g:["#4f7a55","#355e3b","#142618"]},
+  ];
+  const KAFELAS_LATER=[ /* পরে চালু হবে: নাম ঠিক হলে KAFELAS-এ ফেরত আনতে হবে */
+    {id:"ramadan",name:"কে কিনবেন জান্নাত?",full:"কে কিনবেন জান্নাত?",sub:"দুরুদ ও রজব থেকে রমাদ্বনের আমল",dot:"#4f7942",g:["#6e9c5e","#4f7942","#1d3318"]},
+    {id:"dashak",name:"শ্রেষ্ঠ দশকের খোঁজে!",full:"শ্রেষ্ঠ দশকের খোঁজে!",sub:"আমলের তালিকা শীঘ্রই আসছে",dot:"#00875a",g:["#1fb586","#00875a","#003b28"]},
+    {id:"iman",name:"ঈমানের ময়দানে",full:"ঈমানের ময়দানে",sub:"আমলের তালিকা শীঘ্রই আসছে",dot:"#01665c",g:["#1a8f82","#01665c","#012e29"]}
   ];
   const KMAP={};KAFELAS.forEach(k=>KMAP[k.id]=k);
-  const kfNorm=k=>k==="sunnah"||k==="shamail"?"shamail":k==="ramadan"?"ramadan":k==="nusuk"?"nusuk":null;
+  const kfNorm=k=>{const r=k==="sunnah"||k==="shamail"?"shamail":(k==="ramadan"||k==="jannat")?"ramadan":k;return KMAP[r]?r:null};
   let myK=null;try{myK=JSON.parse(ls.get("durud-kafela")||"null")}catch(e){myK=null}
-  if(Array.isArray(myK))myK=myK.filter(id=>KMAP[id]);
-  if(!Array.isArray(myK)||!myK.length){myK=null;
+  let kfGone=false;if(Array.isArray(myK)&&myK.length){myK=myK.filter(id=>KMAP[id]);if(!myK.length){myK=null;kfGone=true}}
+  if(!Array.isArray(myK)&&!kfGone){myK=null;
     const kk=kfNorm(K||ls.get("durud-k"));
     if(ls.get("durud-lakh-v1"))myK=[kk||(ls.get("durud-zk")==="0"?"shamail":"nusuk")];
     if(myK)ls.set("durud-kafela",JSON.stringify(myK));
   }
   const inK=id=>!!myK&&myK.includes(id);
-  let zkOn=!myK||inK("nusuk")||inK("ramadan");
+  let zkOn=!myK||inK("nusuk");
   let zMode=zkOn&&ls.get("durud-tmode")==="zikr";
   const ZIKR={name:"দু'আ কবুলের সিক্রেট",goal:100,
     ar:"لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلٰى كُلِّ شَيْءٍ قَدِيرٌ",
@@ -1270,7 +1318,7 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
     ["মানুষের সাথে",[["m1","হাসিমুখে সাক্ষাৎ","মুসলিম ২৬২৬"],["m2","হাঁচির জবাব দেওয়া","বুখারি ৬২২৪"],["m3","অসুস্থের খোঁজ নেওয়া","মুসলিম ২৫৬৮"],["m4","হাদিয়া দেওয়া","আল-আদাবুল মুফরাদ ৫৯৪"],["m5","আত্মীয়ের খোঁজ নেওয়া","বুখারি ৫৯৮৬"],["m6","রাগ হলে চুপ থাকা বা বসে পড়া","আবু দাউদ ৪৭৮২"]]],
     ["ঘর ও অন্যান্য",[["h1","ঘরের কাজে সাহায্য করা","বুখারি ৬৭৬"],["h2","সোমবার ও বৃহস্পতিবারের রোজা","তিরমিযি ৭৪৭"]]]
   ];
-  /* আমার রমাদ্বন: রজব ১৪৪৮ সপ্তাহ ১ (তারিখ ধরে নিজে বদলায়) */
+  /* কে কিনবেন জান্নাত? (আগের নাম আমার রমাদ্বন): রজব ১৪৪৮ সপ্তাহ ১ (তারিখ ধরে নিজে বদলায়) */
   const SH_R1=[
     {id:"r_iman",t:"ঈমান পর্যালোচনা ও নবায়ন",n:"কমপক্ষে ১০ মিনিট নিজের ঈমান নিয়ে পর্যালোচনা, এরপর কালিমা পড়ে ঈমান নবায়ন",q:"“আমরা কুরআন শেখার আগে ঈমানের শিক্ষা গ্রহণ করেছিলাম।” — জুনদুব ইবনু আবদুল্লহ ﵁ · ইবনে মাজাহ ৬১"},
     {id:"r_quran",hx:1,t:"কুরআন",n:"প্রতিদিন নিজের পছন্দমতো তিলাওয়াতের সাথে এই চারটা",q:"রাতে সূরা বাক্বারার শেষ ২ আয়াত পড়লে তা যথেষ্ট হবে · বুখারি ৫০০৯",subs:[["q_baq","সূরা বাক্বারার শেষ ২ আয়াত (রাতে)"],["q_hashr","সূরা হাশরের শেষ ৩ আয়াত"],["q_imran","সূরা আলি ইমরানের ২৬-২৭ নম্বর আয়াত"],["mulk","সূরা মুলক (রাতে)"]]},
@@ -1326,7 +1374,7 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
     return o.m.includes(id)};
   const doneCount=ds=>{const o=sday(ds);return act(ds).filter(x=>mainDone(o,x.id)).length};
   /* ২৪ নভেম্বরের আগের দিনগুলো পুরোনো ৫টা (সাদাকাহসহ) দিয়েই পূর্ণ ধরা হয়, যাতে টানা দিনের হিসাব না ভাঙে */
-  const suFull=ds=>{const o=sday(ds);const old=id=>id==="masnun"?o.s.length>0:id==="azan"?(o.m.includes("azan")||o.x.includes("d9")):o.m.includes(id);
+  const suFull=ds=>{if(myK&&!myK.length)return false;const o=sday(ds);const old=id=>id==="masnun"?o.s.length>0:id==="azan"?(o.m.includes("azan")||o.x.includes("d9")):o.m.includes(id);
     if(ds<"2026-11-24")return ["salam","miswak","azan","masnun"].every(old)&&o.x.includes("d8");
     if(ds<"2026-11-25")return ["salam","miswak","azan","masnun","itr","surma"].every(old);
     return doneCount(ds)===act(ds).length};
@@ -1341,7 +1389,7 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
     $("suSub").textContent=(st>=1?"টানা "+bn(st)+" দিন সব পূর্ণ · ":"")+"এই মাসে "+bn(tot)+" বার সুন্নাহ জীবিত করেছেন";
     const dow=(parse(td).getDay()+1)%7,sat=addDays(td,-dow);
     const box=$("suMain");box.innerHTML="";
-    if(!NT){const p=document.createElement("p");p.className="note";p.style.cssText="padding:10px 4px;margin:0";p.textContent=myK&&myK.length?"আপনার কাফেলার আমলের তালিকা শীঘ্রই আসছে ইনশাআল্লহ। ততদিন দুরুদ চালিয়ে যান।":"সেটিংস থেকে আপনার কাফেলা বেছে নিন।";box.appendChild(p)}
+    if(!NT){const p=document.createElement("p");p.className="note";p.style.cssText="padding:10px 4px;margin:0";p.textContent=myK&&myK.length?"আপনার কাফেলার আমলের তালিকা শীঘ্রই আসছে ইনশাআল্লহ। ততদিন দুরুদ চালিয়ে যান।":"আপনি কোনো কাফেলায় যুক্ত নন, তাই এখানে আমলের তালিকা নেই। কাফেলায় যুক্ত হতে চাইলে সেটিংসের একদম উপরে \"আমার কাফেলা\" থেকে বেছে নিন।";box.appendChild(p)}
     AL.forEach(x=>{
       const on=mainDone(o,x.id),row=document.createElement("div");row.className="sit";
       const tk=document.createElement("button");tk.type="button";tk.className="tick";tk.setAttribute("aria-pressed",String(on));tk.textContent=on?"✓":"";tk.setAttribute("aria-label",x.t);
@@ -1626,7 +1674,7 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
     try{await Promise.all(['700 40px "Noto Serif Bengali"','800 40px "Noto Serif Bengali"','400 40px "Hind Siliguri"','600 40px "Hind Siliguri"','40px "Uthmani"','40px "BnNum"','40px "Saw"','40px "RD"'].map(f=>document.fonts.load(f,"অ১ﷺي")))}catch(e){}
     const img=await loadDome();
     const o=dayObj(ds),rows=DURUD.filter(x=>(o[x.id]||0)>0),t=dayTotal(ds),z=zkGet(ds),d=state.daily;
-    const kf=KMAP[cardK]||null,showZk=kf?cardK==="nusuk":zkOn,showSu=kf?(cardK==="shamail"||cardK==="ramadan"):!zkOn;
+    const kf=KMAP[cardK]||null,showZk=kf?cardK==="nusuk":zkOn,showSu=kf?(cardK==="shamail"||cardK==="ramadan"):(!zkOn&&act(ds).length>0);
     const sv=sday(ds),SA=kf?actK(cardK,ds):act(ds),sDone=SA.filter(x=>mainDone(sv,x.id));
     const chipLb=x=>{const d=sDone.includes(x),sb=x.subs?subsOf(x,ds):null,k=sb?sb.filter(z=>sv.s.includes(z[0])).length:0;const nm=(d?"✓ ":"")+(SU_SHORT[x.id]||x.t),cn=sb&&!d?" "+bn(k)+"/"+bn(sb.length):"";return{d,part:!d&&k>0,nm,cn,lb:nm+cn}};
     const chipW=(m,o)=>{m.font="400 28px "+BODY;let w=m.measureText(o.nm).width;m.font="400 23px "+BODY;return w+(o.cn?m.measureText(o.cn).width:0)+40};
@@ -1729,7 +1777,7 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
 
 
   /* ---------- backup & restore: every "durud-" key from this phone, in one file ---------- */
-  function bkCollect(){const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf("durud-")===0)o[k]=localStorage.getItem(k)}}catch(e){}return {app:"durud-sofor",v:1,at:new Date().toISOString(),data:o}}
+  function bkCollect(){const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf("durud-")===0)o[k]=localStorage.getItem(k)}}catch(e){}return {app:"durud-sofor",v:1,id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),at:new Date().toISOString(),data:o}}
   function bkTotal(raw){try{const s=JSON.parse(raw||"{}"),d=s.days||{};let t=0,n=0;for(const k in d){const v=d[k];const x=typeof v==="number"?v:Object.values(v||{}).reduce((a,b)=>a+(+b||0),0);if(x>0){t+=x;n++}}return {t,n}}catch(e){return {t:0,n:0}}}
   $("bkSave").onclick=async()=>{
     const b=bkCollect(),txt=JSON.stringify(b),name="durud-backup-"+todayStr()+".json";
@@ -1744,24 +1792,24 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
     let b;try{b=JSON.parse(await f.text())}catch(x){toast("এটা ব্যাকআপ ফাইল না");return}
     if(!b||b.app!=="durud-sofor"||!b.data||typeof b.data!=="object"||!b.data["durud-lakh-v1"]){toast("এটা দুরুদের সফরের ব্যাকআপ ফাইল না");return}
     const s=bkTotal(b.data["durud-lakh-v1"]);
-    if(!confirm("এই ব্যাকআপে "+bn(s.n)+" দিনের মোট "+bn(s.t)+" দুরুদ আছে।\nরিস্টোর করলে এই ফোনের এখনকার হিসাব এটা দিয়ে বদলে যাবে। করবেন?"))return;
-    try{const old=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf("durud-")===0)old.push(k)}
-      old.forEach(k=>localStorage.removeItem(k));for(const k in b.data)if(k.indexOf("durud-")===0&&typeof b.data[k]==="string")localStorage.setItem(k,b.data[k]);
-    }catch(x){toast("রিস্টোর করা যায়নি");return}
-    toast("রিস্টোর হয়েছে ✓");setTimeout(()=>location.reload(),700);
+    if(!confirm("এই ব্যাকআপে "+bn(s.n)+" দিনের মোট "+bn(s.t)+" দুরুদ আছে।\nএটা এই ফোনের এখনকার হিসাবের সাথে যোগ হবে, এখনকার কিছু মুছবে না। করবেন?"))return;
+    let r;try{r=bkMerge(b)}catch(x){toast("রিস্টোর করা যায়নি");return}
+    toast(r.dup?"এই ব্যাকআপ আগেই যোগ করা হয়েছিল ✓":"রিস্টোর হয়েছে ✓");setTimeout(()=>location.reload(),900);
   };
 
   /* ---------- কাফেলা বাছাই ---------- */
-  let kfDraft=[];
+  let kfDraft=[],kfNoneD=false;
   function paintKf(){const L=$("kfList");L.innerHTML="";KAFELAS.forEach(k=>{const b=document.createElement("button"),on=kfDraft.includes(k.id);b.type="button";b.className="kfi";b.style.setProperty("--kc",k.dot);b.setAttribute("aria-pressed",String(on));
     b.innerHTML='<span class="kd"></span><span><b></b><small></small></span><span class="kc">'+(on?"✓":"")+'</span>';b.querySelector("b").textContent=k.full;b.querySelector("small").textContent=k.sub;
-    b.onclick=()=>{kfDraft=on?kfDraft.filter(z=>z!==k.id):kfDraft.concat(k.id);$("kfErr").hidden=true;paintKf()};L.appendChild(b)})}
-  function openKf(){kfDraft=(myK||[]).slice();if(!kfDraft.length){const kk=kfNorm(K);if(kk)kfDraft=[kk]}paintKf();$("kfErr").hidden=true;$("kfModal").hidden=false}
+    b.onclick=()=>{kfDraft=on?kfDraft.filter(z=>z!==k.id):kfDraft.concat(k.id);if(kfDraft.length)kfNoneD=false;$("kfErr").hidden=true;paintKf()};L.appendChild(b)});$("kfNone").setAttribute("aria-pressed",String(kfNoneD))}
+  $("kfNone").onclick=()=>{kfNoneD=!kfNoneD;if(kfNoneD)kfDraft=[];$("kfErr").hidden=true;paintKf()};
+  function openKf(){kfDraft=(myK||[]).slice();kfNoneD=!!myK&&!myK.length;if(!kfDraft.length&&!kfNoneD){const kk=kfNorm(K);if(kk)kfDraft=[kk]}paintKf();$("kfErr").hidden=true;$("kfModal").hidden=false}
   $("kfOpen").onclick=()=>openKf();
-  $("kfGo").onclick=()=>{if(!kfDraft.length){$("kfErr").hidden=false;return}
+  $("kfGo").onclick=()=>{if(!kfDraft.length&&!kfNoneD){$("kfErr").hidden=false;return}
     myK=KAFELAS.map(k=>k.id).filter(id=>kfDraft.includes(id));ls.set("durud-kafela",JSON.stringify(myK));
-    zkOn=inK("nusuk")||inK("ramadan");ls.set("durud-zk",zkOn?"1":"0");zkGoalFix();if(!zkOn&&zMode)setZMode(false);applyZk();
-    $("kfModal").hidden=true;renderSettings();render();try{renderSunnah()}catch(e){}toast("কাফেলা ঠিক করা হয়েছে ✓")};
+    if(!myK.length&&!ls.get("durud-goalmode")){goalMode="lakh";ls.set("durud-goalmode","lakh");state.goal=100000;persist()}
+    zkOn=inK("nusuk");ls.set("durud-zk",zkOn?"1":"0");zkGoalFix();if(!zkOn&&zMode)setZMode(false);applyZk();
+    $("kfModal").hidden=true;renderSettings();render();try{renderSunnah()}catch(e){}toast(myK.length?"কাফেলা ঠিক করা হয়েছে ✓":"ঠিক আছে, শুধু দুরুদের হিসাব চলবে ✓")};
   /* ---------- settings ---------- */
   const DAILY_OPTS=[100,300,500,1000,2000],GOAL_OPTS=[10000,25000,50000,100000];
   function paintChips(id,opts,cur){const el=$(id);if(!el.childElementCount){opts.forEach(v=>{const b=document.createElement("button");b.type="button";b.className="chip";b.dataset.v=v;b.textContent=fmt(v);el.appendChild(b)})}
@@ -1774,7 +1822,7 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
     document.querySelectorAll("#dayModeChips .chip").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===dayMode)));
     document.querySelectorAll("#hijChips .chip").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.v===hijAdj)));
     {const h=hijri(todayStr());$("hijNow").textContent=h?"অ্যাপে আজ: "+h.txt+" — এলাকার তারিখের সাথে না মিললে বদলে নিন":"এই ফোনে হিজরি তারিখ দেখানো যাচ্ছে না"}$("dailyIn").value=state.daily;$("goalIn").value=state.goal;$("startIn").value=state.start;
-    $("zkT").setAttribute("aria-pressed",String(zkOn));$("kfNow").textContent=myK&&myK.length?myK.map(k=>KMAP[k].name).join(", "):"এখনো বাছাই করা হয়নি";$("soundT").setAttribute("aria-pressed",String(prefs.sound));$("vibT").setAttribute("aria-pressed",String(prefs.vib));
+    $("zkT").setAttribute("aria-pressed",String(zkOn));$("kfNow").textContent=myK&&myK.length?myK.map(k=>KMAP[k].name).join(", "):myK?"কোনো কাফেলায় নেই · শুধু দুরুদ":"এখনো বাছাই করা হয়নি";$("kfOpen").style.setProperty("--kc",myK&&myK.length?KMAP[myK[0]].dot:"var(--muted)");$("soundT").setAttribute("aria-pressed",String(prefs.sound));$("vibT").setAttribute("aria-pressed",String(prefs.vib));
     {const perm=pushOK?Notification.permission:"x";$("notifT").setAttribute("aria-pressed",String(notifOn&&perm==="granted"));
      $("notifMsg").textContent=!pushOK?"এই ফোনে চালু করা যাচ্ছে না। iPhone হলে আগে অ্যাপটা Home Screen-এ যোগ করুন।":perm==="denied"?"ফোনের সেটিংসে এই অ্যাপের নোটিফিকেশন বন্ধ আছে, সেখান থেকে চালু করুন।":"সকাল ১০টা আর মাগরিবের দেড় ঘণ্টা আগে"}
     document.querySelectorAll(".sw").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.theme===theme)));
@@ -1868,6 +1916,7 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
   showRaw("home");
   if(firstRun){paintSetup();$("setup").hidden=false}else persist();
   if(!myK)openKf();
+  if(importMsg)setTimeout(()=>{toast(importMsg.replace(/\d+/g,m=>bn(+m)));try{renderSunnah()}catch(e){}},600);
   if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
 })();
 </script>
