@@ -873,7 +873,7 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
   if(K&&!ls.get("durud-k")){ls.set("durud-k",K);if(K==="sunnah")ls.set("durud-zk","0");if(K==="nusuk")ls.set("durud-zk","1")}
   /* ---------- কাফেলা: একটা অ্যাপ, ভেতরে একাধিক কাফেলা ---------- */
   const KAFELAS=[
-    {id:"shamail",name:"শামাঈলুত তিরমিযী",full:"শামাঈলুত তিরমিযী",sub:"দুরুদ ও নিত্যদিনের সুন্নাহ",dot:"#0b5d27",g:["#1f7a3d","#0b5d27","#04260f"]},
+    {id:"shamail",name:"শামাঈলুত তিরমিযী",full:"শামাঈলুত তিরমিযী",sub:"দুরুদ ও রজব থেকে রমাদ্বনের আমল",dot:"#0b5d27",g:["#1f7a3d","#0b5d27","#04260f"]},
     {id:"nusuk",name:"নুসুক",full:"'নুসুক' — বাইতুল্লহ'র দিকে এক কদম",sub:"দুরুদ ও দু'আ কবুলের সিক্রেট",dot:"#355e3b",g:["#4f7a55","#355e3b","#142618"]},
     {id:"ramadan",name:"কে কিনবেন জান্নাত?",full:"কে কিনবেন জান্নাত?",sub:"দুরুদ ও রজব থেকে রমাদ্বনের আমল",dot:"#4f7942",g:["#6e9c5e","#4f7942","#1d3318"]},
   ];
@@ -1371,7 +1371,7 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
     {id:"r_durud",auto:"dmix",t:"দুরুদ",n:"দুরুদে ইব্রাহিম ৫০ · শাফায়াত লাভের দুরুদ ২০ · সাদাকার সওয়াবের দুরুদ ২০ · যেকোনো সংক্ষিপ্ত দুরুদ ১০",q:"দুরুদ গণনা থেকে নিজে থেকেই টিক হবে"},
     {id:"r_sadaqah",t:"কমপক্ষে ১ টাকা সাদাকাহ",n:"প্রতিদিন ১ ৳ মোবাইল ব্যাংকিং এ দেওয়া সম্ভব না হলে ঘরের ভেতরেই তৈরি করে ফেলুন একটি আল্লহ'র বক্স। এই আল্লহ'র বক্সে এক টাকা এক টাকা করে রাখুন। এবং মাস শেষে অন্তত ৩০ ৳ দান করে দিন।",q:"“অর্ধেক খেজুর দিয়ে হলেও জাহান্নামের আগুন থেকে বাঁচো।” · বুখারি ১৪১৭"},
     {id:"r2_wake",t:"ছোট ভাই-বোনকে ফজরে ডেকে দেওয়া",n:"অধীনস্থ ছোট বোন-ভাই থাকলে · বাধ্যতামূলক",q:"“তোমার পরিবারকে সালাতের আদেশ দাও এবং নিজেও তাতে অবিচল থাকো।” · সূরা ত্ব-হা ১৩২"},
-    {id:"r2_sky",t:"আকাশের দিকে তাকিয়ে আল্লহকে ভালোবাসার কথা জানানো",n:"প্রতিদিন, বিড়বিড় করে · বাধ্যতামূলক",q:"আসমান ও জমিনের সৃষ্টিতে বোধসম্পন্নদের জন্য রয়েছে নিদর্শন · সূরা আলি ইমরান ১৯০"}
+    {id:"r2_sky",t:"আকাশের দিকে তাকিয়ে আল্লহকে ভালোবাসার কথা জানানো",n:"প্রতিদিন · বাধ্যতামূলক",q:"আসমান ও জমিনের সৃষ্টিতে বোধসম্পন্নদের জন্য রয়েছে নিদর্শন · সূরা আলি ইমরান ১৯০"}
   ];
   const NU_LIST=[
     {id:"n_daily",auto:"daily",t:"দৈনিক দুরুদের লক্ষ্য",q:"দুরুদ গণনা থেকে নিজে থেকেই টিক হবে"},
@@ -1380,7 +1380,8 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
   /* রজব ১৪৪৮ থেকে শামাঈলের নতুন তালিকা; তার আগের দিনগুলো পুরোনো নিত্যদিনের সুন্নাহ দিয়ে হিসাব হয় */
   const rmNew=ds=>ds>="2026-12-11"; /* ১ রজব ১৪৪৮ (বাংলাদেশ) = ১১ ডিসেম্বর, জাতীয় চাঁদ দেখা কমিটি; ফোনের হিজরি হিসাবের ওপর নির্ভর না করে তারিখ দিয়ে */
   const rmPh=ds=>ds>="2026-12-18"?2:rmNew(ds)?1:0; /* ৮ রজব = ১৮ ডিসেম্বর */
-  const kfList=(k,ds)=>k==="nusuk"?NU_LIST:k==="shamail"?SMAIN:k==="ramadan"?[[],SH_R1,SH_R2][rmPh(ds)]:[];
+  const shNew=ds=>ds>="2026-12-18"; /* ১৮ ডিসেম্বর (৮ রজব) থেকে শামাঈলুত তিরমিযী আর কে কিনবেন জান্নাত?-এর আমল একই; আগের দিনগুলো শামাঈলের পুরোনো তালিকায় */
+  const kfList=(k,ds)=>k==="nusuk"?NU_LIST:k==="shamail"?(shNew(ds)?kfList("ramadan",ds):SMAIN):k==="ramadan"?[[],SH_R1,SH_R2][rmPh(ds)]:[];
   const ALLITEMS={};[...SMAIN,...SH_R1,...SH_R2,...NU_LIST].forEach(x=>{if(!ALLITEMS[x.id])ALLITEMS[x.id]=x});
   Object.assign(SU_SHORT,SU_SHORT_K);
   const SKEY="durud-sunnah-v1";
@@ -1397,7 +1398,7 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
   try{const td=todayStr();if(haid.on&&!hd(td)){haid.days.push(td);hSave()}}catch(e){}
   const actK=(k,ds)=>kfList(k,ds).filter(x=>hd(ds)?!x.hx:!x.ho);
   const act=ds=>{const out=[],seen={};(myK||[]).forEach(k=>actK(k,ds).forEach(x=>{if(!seen[x.id]){seen[x.id]=1;out.push(x)}}));return out};
-  const kfPhase=ds=>(myK||[]).map(k=>k+":"+(k==="ramadan"?"r"+rmPh(ds):"a")).join(",");
+  const kfPhase=ds=>(myK||[]).map(k=>k+":"+(k==="ramadan"||(k==="shamail"&&shNew(ds))?"r"+rmPh(ds):"a")).join(",");
   const wkDone=(ds,id)=>{const ph=kfPhase(ds);for(let i=0;i<7;i++){const d=addDays(ds,-i);if(kfPhase(d)!==ph)break;if(sday(d).m.includes(id))return true}return false};
   const dmix=ds=>{const d=dayObj(ds),ib=d.ibrahim||0,sf=d.shafaat||0,sd=d.sadaqah||0;let ot=0;for(const k in d)if(!["ibrahim","shafaat","sadaqah"].includes(k))ot+=d[k]||0;return{ib,sf,sd,ot,ok:ib>=50&&sf>=20&&sd>=20&&ot>=10}};
   const subsOf=(x,ds)=>x.subs.filter(z=>!(z[2]&&hd(ds)));
@@ -1431,7 +1432,7 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
     $("suSub").textContent=(st>=1?"টানা "+bn(st)+" দিন সব পূর্ণ · ":"")+"এই মাসে "+bn(tot)+" বার সুন্নাহ জীবিত করেছেন";
     const dow=(parse(td).getDay()+1)%7,sat=addDays(td,-dow);
     const box=$("suMain");box.innerHTML="";
-    if(inK("ramadan")&&RM_INTRO[rmPh(td)]){const p=document.createElement("p");p.className="rmintro";p.textContent=RM_INTRO[rmPh(td)];box.appendChild(p)}
+    if((inK("ramadan")||(inK("shamail")&&shNew(td)))&&RM_INTRO[rmPh(td)]){const p=document.createElement("p");p.className="rmintro";p.textContent=RM_INTRO[rmPh(td)];box.appendChild(p)}
     if(!NT){const p=document.createElement("p");p.className="note";p.style.cssText="padding:10px 4px;margin:0";p.textContent=myK&&myK.length?"আপনার কাফেলার আমলের তালিকা শীঘ্রই আসছে ইনশাআল্লহ। ততদিন দুরুদ চালিয়ে যান।":"আপনি কোনো কাফেলায় যুক্ত নন, তাই এখানে আমলের তালিকা নেই। কাফেলায় যুক্ত হতে চাইলে সেটিংসের একদম উপরে \"আমার কাফেলা\" থেকে বেছে নিন।";box.appendChild(p)}
     AL.forEach(x=>{
       const on=mainDone(o,x.id),row=document.createElement("div");row.className="sit";
@@ -1452,7 +1453,7 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
         subsOf(x,td).forEach(([sid,lab])=>{const sb=document.createElement("button");sb.type="button";sb.className="sub";const son=o.s.includes(sid);sb.setAttribute("aria-pressed",String(son));sb.textContent=(son?"✓ ":"")+lab;
           sb.onclick=()=>{const v=sday(td);v.s=v.s.includes(sid)?v.s.filter(z=>z!==sid):v.s.concat(sid);sSave(td,v);renderSunnah()};ss.appendChild(sb);if(sid==="mulk"||QP_SUB[sid]){const qk=sid==="mulk"?"mulk":QP_SUB[sid],lk=document.createElement("button");lk.type="button";lk.className="sub rdl";lk.textContent="📖 "+(qk==="mulk"?"সূরা মুলক":lab.replace(/ \(রাতে\)$/,""))+" পড়ুন →";lk.dataset.go="mulk";lk.addEventListener("click",()=>{mkKey=qk});ss.appendChild(lk)}});
         t.appendChild(ss);
-        if(QP_ITEM[x.id]){const qk=QP_ITEM[x.id],lk=document.createElement("button");lk.type="button";lk.className="sub rdl";lk.textContent="📖 "+(qk==="kursi"?"আয়াতুল কুরসি":"সূরা তাওবার ১২৯ নম্বর আয়াত")+" পড়ুন →";lk.style.marginTop="6px";lk.dataset.go="mulk";lk.addEventListener("click",()=>{mkKey=qk});t.appendChild(lk)}
+        if(QP_ITEM[x.id]){const qk=QP_ITEM[x.id],lk=document.createElement("button");lk.type="button";lk.className="sub rdl";lk.textContent="📖 "+(qk==="kursi"?"আয়াতুল কুরসি":"সূরা তাওবার ১২৯ নম্বর আয়াত")+" পড়ুন →";lk.dataset.go="mulk";lk.addEventListener("click",()=>{mkKey=qk});const lw=document.createElement("div");lw.className="subs";lw.appendChild(lk);t.appendChild(lw)}
       }else if(x.auto)tk.onclick=()=>toast(x.auto.indexOf("zk")===0?"তাসবিহে গুনলে নিজে থেকেই টিক হবে":"দুরুদ গণনা থেকে নিজে থেকেই টিক হবে");
       else if(x.wk)tk.onclick=()=>{if(on){for(let i=0;i<7;i++){const d=addDays(td,-i),v=sday(d);if(v.m.includes(x.id)){v.m=v.m.filter(z=>z!==x.id);sSave(d,v)}}}else{const v=sday(td);v.m=v.m.concat(x.id);sSave(td,v)}renderSunnah();if(doneCount(td)===NT)toast("মা শা আল্লহ! আজকের আমল পূর্ণ 🌿")};
       else tk.onclick=()=>{const v=sday(td);v.m=v.m.includes(x.id)?v.m.filter(z=>z!==x.id):v.m.concat(x.id);sSave(td,v);renderSunnah();if(doneCount(td)===NT)toast("মা শা আল্লহ! আজকের আমল পূর্ণ 🌿")};
@@ -1755,8 +1756,8 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
     c.textAlign="right";c.fillStyle="#f6e2a2";c.font="700 36px "+BODY;c.fillText(fmt(z)+" / "+fmt(ZIKR.goal)+(z>=ZIKR.goal?" ✓":""),bx+bw-34,y+60);
     y+=96;}
     else if(showSu){const bhS=sH-28;rr(c,bx,y,bw,bhS,28);c.fillStyle="rgba(0,0,0,.2)";c.fill();
-      c.textAlign="left";c.fillStyle="#fff";c.font="600 34px "+BODY;c.fillText(cardK==="shamail"?"নিত্যদিনের সুন্নাহ":"আজকের আমল",bx+34,y+60);
-      if(hd(ds)){const tw=c.measureText(cardK==="shamail"?"নিত্যদিনের সুন্নাহ":"আজকের আমল").width;c.font="500 24px "+BODY;const lb="হায়েজরত",lw=c.measureText(lb).width+28,lx=bx+34+tw+16;
+      c.textAlign="left";c.fillStyle="#fff";c.font="600 34px "+BODY;c.fillText(cardK==="shamail"&&!shNew(ds)?"নিত্যদিনের সুন্নাহ":"আজকের আমল",bx+34,y+60);
+      if(hd(ds)){const tw=c.measureText(cardK==="shamail"&&!shNew(ds)?"নিত্যদিনের সুন্নাহ":"আজকের আমল").width;c.font="500 24px "+BODY;const lb="হায়েজরত",lw=c.measureText(lb).width+28,lx=bx+34+tw+16;
         rr(c,lx,y+30,lw,40,20);c.fillStyle="rgba(255,255,255,.12)";c.fill();c.strokeStyle="rgba(255,255,255,.35)";c.lineWidth=1.5;c.stroke();c.fillStyle="rgba(255,255,255,.85)";c.fillText(lb,lx+14,y+58)}
       c.textAlign="right";c.fillStyle="#f6e2a2";c.font="700 36px "+BODY;c.fillText(bn(sDone.length)+" / "+bn(SA.length)+(sDone.length===SA.length?" ✓":""),bx+bw-34,y+60);
       {let px=bx+34,py=y+104;c.font="400 28px "+BODY;c.textAlign="left";
