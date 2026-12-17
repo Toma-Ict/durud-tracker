@@ -218,6 +218,8 @@ button{font:inherit;color:inherit}
 .mkflow{font-size:27px;line-height:2.5;text-align:justify;text-align-last:center}.mkbism{text-align:center;font-size:28px;line-height:2.2;margin:0 0 6px;color:var(--accent)}
 .mkbn p{font-size:14.5px;line-height:1.75;margin:8px 0 0}.mkbn p b{color:var(--g)}
 .subs .sub.rdl{background:var(--g);color:var(--on-g);border-color:var(--g);font-weight:700}
+#suSub.kfgold{color:#f6d77a;font-weight:700;font-size:15.5px;opacity:1;letter-spacing:.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#suSub.kfgold.two{font-size:12.5px;letter-spacing:0}
 .rmintro{margin:2px 0 10px;padding:10px 12px;border-radius:12px;font-weight:600;font-size:14px;line-height:1.5;background:color-mix(in srgb,#4f7942 12%,var(--card));border-left:4px solid #4f7942}
 .kfrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;border:1.5px solid var(--g);border-radius:16px;padding:13px 14px;margin:2px 0 8px;background:color-mix(in srgb,var(--g) 10%,var(--card));box-shadow:0 2px 10px color-mix(in srgb,var(--g) 18%,transparent)}
 .kfrow .kfrd{width:14px;height:14px;border-radius:50%;flex:none;background:var(--kc,var(--g))}.kfrow .kfrt{flex:1;min-width:0}.kfrow b{display:block;font-size:15.5px}.kfrow small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
@@ -1429,7 +1431,7 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
     $("hdT").setAttribute("aria-pressed",String(hd(td)));$("hdNote").hidden=!hd(td);
     let st=0,cur=suFull(td)?td:addDays(td,-1);while(suFull(cur)&&st<999){st++;cur=addDays(cur,-1)}
     const mon=td.slice(0,7);let tot=0;for(const k in sun){if(k.slice(0,7)===mon){const v=sday(k);tot+=act(k).filter(x=>mainDone(v,x.id)).length+v.x.length}}
-    $("suSub").textContent=(st>=1?"টানা "+bn(st)+" দিন সব পূর্ণ · ":"")+"এই মাসে "+bn(tot)+" বার সুন্নাহ জীবিত করেছেন";
+    {const sb=$("suSub"),on=!!(myK&&myK.length);sb.textContent=on?"কাফেলা: "+myK.map(k=>KMAP[k].name).join(" / "):(st>=1?"টানা "+bn(st)+" দিন সব পূর্ণ · ":"")+"এই মাসে "+bn(tot)+" বার সুন্নাহ জীবিত করেছেন";sb.classList.toggle("kfgold",on);sb.classList.toggle("two",on&&myK.length>1)}
     const dow=(parse(td).getDay()+1)%7,sat=addDays(td,-dow);
     const box=$("suMain");box.innerHTML="";
     if((inK("ramadan")||(inK("shamail")&&shNew(td)))&&RM_INTRO[rmPh(td)]){const p=document.createElement("p");p.className="rmintro";p.textContent=RM_INTRO[rmPh(td)];box.appendChild(p)}
