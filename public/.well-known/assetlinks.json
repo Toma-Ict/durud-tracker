@@ -11,5 +11,17 @@
         "10:A1:DC:AE:B6:F3:CF:A3:06:CA:03:B0:7A:4E:28:3D:42:FF:D9:55:8A:97:2E:95:F0:43:83:B6:18:7B:CC:FA"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.durud_sofor.pages.dev.twa",
+      "sha256_cert_fingerprints": [
+        "10:A1:DC:AE:B6:F3:CF:A3:06:CA:03:B0:7A:4E:28:3D:42:FF:D9:55:8A:97:2E:95:F0:43:83:B6:18:7B:CC:FA"
+      ]
+    }
   }
 ]
