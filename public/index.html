@@ -1738,7 +1738,7 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
     c.save();c.beginPath();c.arc(cx,cy,R,0,7);c.clip();
     if(img){const s=Math.max(2*R/img.width,2*R/img.height),w=img.width*s,h=img.height*s;c.drawImage(img,cx-w/2,cy-h/2,w,h)}else{c.fillStyle="#1d6b44";c.fill()}
     c.restore();c.beginPath();c.arc(cx,cy,R,0,7);c.lineWidth=9;c.strokeStyle="#d6b25e";c.stroke();
-    y=cy+R+62;c.fillStyle="#f6e2a2";c.font="600 34px "+BODY;c.fillText(kf?"দুরুদের সফর · "+kf.name:"দুরুদের সফর",cx,y);
+    y=cy+R+62;c.fillStyle="#f6e2a2";c.font="600 34px "+BODY;c.fillText(kf?"কাফেলা: "+kf.name:"দুরুদের সফর",cx,y);
     if(name){y+=86;c.fillStyle="#fff";c.font="800 66px "+DISP;c.fillText(name,cx,y)}
     y+=82;c.fillStyle="#f6e2a2";c.font="56px "+AR;c.direction="rtl";c.fillText(YAWM_AR[parse(ds).getDay()],cx,y);c.direction="ltr";
     const pd=parse(ds),h=hijri(ds);
