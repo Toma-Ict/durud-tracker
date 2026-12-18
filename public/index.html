@@ -893,7 +893,7 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
     if(myK)ls.set("durud-kafela",JSON.stringify(myK));
   }
   const inK=id=>!!myK&&myK.includes(id);
-  let zkOn=!myK||inK("nusuk");
+  let zkOn=!myK||myK.length>0; /* যেকোনো কাফেলায় থাকলে তাসবিহে দু'আ কবুলের সিক্রেট; কাফেলা ছাড়া শুধু দুরুদ */
   let zMode=zkOn&&ls.get("durud-tmode")==="zikr";
   const ZIKR={name:"দু'আ কবুলের সিক্রেট",goal:100,
     ar:"لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلٰى كُلِّ شَيْءٍ قَدِيرٌ",
@@ -1536,7 +1536,7 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
   $("zkAr").textContent=ZIKR.ar;
   $("zkGo").onclick=()=>{setZMode(true);go("tasbih")};
   document.querySelector(".cont [data-go]").addEventListener("click",()=>setZMode(false));
-  function applyZk(){$("zkCard").hidden=!zkOn;const o=$("tSel").querySelector('option[value="zikr"]');if(o){o.hidden=!zkOn;o.disabled=!zkOn}}
+  function applyZk(){$("zkCard").hidden=!(zkOn&&(!myK||inK("nusuk"))); /* হোমের কার্ড শুধু নুসুকে; তাসবিহে সব কাফেলায় */const o=$("tSel").querySelector('option[value="zikr"]');if(o){o.hidden=!zkOn;o.disabled=!zkOn;o.textContent=ZIKR.name+" ("+bn(ZIKR.goal)+" বার)"}}
   function renderHome(){
     renderZk();applyZk();renderAkCard();
     const td=todayStr(),t=dayTotal(td),d=state.daily;
@@ -1855,7 +1855,7 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
   $("kfGo").onclick=()=>{if(!kfDraft.length&&!kfNoneD){$("kfErr").hidden=false;return}
     myK=KAFELAS.map(k=>k.id).filter(id=>kfDraft.includes(id));ls.set("durud-kafela",JSON.stringify(myK));
     if(!myK.length&&!ls.get("durud-goalmode")){goalMode="lakh";ls.set("durud-goalmode","lakh");state.goal=100000;persist()}
-    zkOn=inK("nusuk");ls.set("durud-zk",zkOn?"1":"0");zkGoalFix();if(!zkOn&&zMode)setZMode(false);applyZk();
+    zkOn=myK.length>0;ls.set("durud-zk",zkOn?"1":"0");zkGoalFix();if(!zkOn&&zMode)setZMode(false);applyZk();
     $("kfModal").hidden=true;renderSettings();render();try{renderSunnah()}catch(e){}toast(myK.length?"কাফেলা ঠিক করা হয়েছে ✓":"ঠিক আছে, শুধু দুরুদের হিসাব চলবে ✓")};
   /* ---------- settings ---------- */
   const DAILY_OPTS=[100,300,500,1000,2000],GOAL_OPTS=[10000,25000,50000,100000];
