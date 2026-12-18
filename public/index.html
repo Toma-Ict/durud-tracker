@@ -665,7 +665,7 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
   <div class="mcard">
     <p style="margin:0;text-align:center;font-size:12.5px;letter-spacing:.3px;color:var(--muted)"><b style="display:block;font-size:14px;color:var(--g);letter-spacing:.6px">SIRAH &amp; SIYARIS SAHABA RESEARCH ACADEMY</b>এর চলমান কাফেলাসমূহ</p>
     <h2 id="kfT" style="margin:4px 0 0;font-size:19px">কোন কাফেলায় যুক্ত আছেন?</h2>
-    <p style="margin:2px 0 4px;color:var(--muted);font-size:13.5px">একাধিক বাছতে পারেন, কোনোটায় না থাকলে নিচের "শুধু দুরুদ পড়ব" চাপুন। পরে সেটিংস থেকে বদলানো যাবে।</p>
+    <p style="margin:2px 0 4px;color:var(--muted);font-size:13.5px">একাধিক বেছে নিতে পারেন, কোনোটায় না থাকলে নিচের "শুধু দুরুদ পড়ব" চাপুন। পরে সেটিংস থেকে বদলানো যাবে।</p>
     <div id="kfList" style="display:flex;flex-direction:column;gap:9px"></div>
     <button class="kfnone" type="button" id="kfNone" aria-pressed="false">কোনো কাফেলায় নেই, শুধু দুরুদ পড়ব</button>
     <p id="kfErr" style="margin:0;color:#c0392b;font-size:13px" hidden>একটা কাফেলা বাছুন, অথবা "শুধু দুরুদ পড়ব" চাপুন</p>
@@ -875,9 +875,9 @@ body.jumuah #v-tasbih .bring svg{filter:drop-shadow(0 0 10px rgba(246,226,162,.4
   if(K&&!ls.get("durud-k")){ls.set("durud-k",K);if(K==="sunnah")ls.set("durud-zk","0");if(K==="nusuk")ls.set("durud-zk","1")}
   /* ---------- কাফেলা: একটা অ্যাপ, ভেতরে একাধিক কাফেলা ---------- */
   const KAFELAS=[
-    {id:"shamail",name:"শামাঈলুত তিরমিযী",full:"শামাঈলুত তিরমিযী",sub:"দুরুদ ও রজব থেকে রমাদ্বনের আমল",dot:"#0b5d27",g:["#1f7a3d","#0b5d27","#04260f"]},
+    {id:"shamail",name:"শামাঈলুত তিরমিযী",full:"শামাঈলুত তিরমিযী",sub:"রজব থেকে রমাদ্বন",dot:"#0b5d27",g:["#1f7a3d","#0b5d27","#04260f"]},
     {id:"nusuk",name:"নুসুক",full:"'নুসুক' — বাইতুল্লহ'র দিকে এক কদম",sub:"দুরুদ ও দু'আ কবুলের সিক্রেট",dot:"#355e3b",g:["#4f7a55","#355e3b","#142618"]},
-    {id:"ramadan",name:"কে কিনবেন জান্নাত?",full:"কে কিনবেন জান্নাত?",sub:"দুরুদ ও রজব থেকে রমাদ্বনের আমল",dot:"#4f7942",g:["#6e9c5e","#4f7942","#1d3318"]},
+    {id:"ramadan",name:"কে কিনবেন জান্নাত?",full:"কে কিনবেন জান্নাত?",sub:"রজব থেকে রমাদ্বন",dot:"#4f7942",g:["#6e9c5e","#4f7942","#1d3318"]},
   ];
   const KAFELAS_LATER=[ /* পরে চালু হবে */
     {id:"dashak",name:"শ্রেষ্ঠ দশকের খোঁজে!",full:"শ্রেষ্ঠ দশকের খোঁজে!",sub:"আমলের তালিকা শীঘ্রই আসছে",dot:"#00875a",g:["#1fb586","#00875a","#003b28"]},
